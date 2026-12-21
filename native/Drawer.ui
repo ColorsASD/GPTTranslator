@@ -1,0 +1,1782 @@
+<ui version="4.0">
+ <class>Drawer</class>
+ <widget class="QFrame" name="drawer_panel">
+  <property name="role" stdset="0">
+   <string>drawerPanel</string>
+  </property>
+  <layout class="QVBoxLayout" name="layout7" stretch="0,1,0">
+   <property name="leftMargin">
+    <number>16</number>
+   </property>
+   <property name="topMargin">
+    <number>18</number>
+   </property>
+   <property name="rightMargin">
+    <number>16</number>
+   </property>
+   <property name="bottomMargin">
+    <number>12</number>
+   </property>
+   <property name="spacing">
+    <number>14</number>
+   </property>
+   <item>
+    <layout class="QHBoxLayout" name="layout8" stretch="0,1,0">
+     <property name="leftMargin">
+      <number>0</number>
+     </property>
+     <property name="topMargin">
+      <number>0</number>
+     </property>
+     <property name="rightMargin">
+      <number>0</number>
+     </property>
+     <property name="bottomMargin">
+      <number>0</number>
+     </property>
+     <property name="spacing">
+      <number>20</number>
+     </property>
+     <item>
+      <widget class="QLabel" name="iconBadge9">
+       <property name="role" stdset="0">
+        <string>iconBadge</string>
+       </property>
+       <property name="minimumSize">
+        <size>
+         <width>76</width>
+         <height>76</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>76</width>
+         <height>76</height>
+        </size>
+       </property>
+       <property name="pixmap">
+        <pixmap>:/settings.png</pixmap>
+       </property>
+       <property name="scaledContents">
+        <bool>true</bool>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <layout class="QVBoxLayout" name="layout10">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>4</number>
+       </property>
+       <item>
+        <widget class="QLabel" name="settingsTitle11">
+         <property name="role" stdset="0">
+          <string>settingsTitle</string>
+         </property>
+         <property name="text">
+          <string>Beállítások</string>
+         </property>
+         <property name="textFormat">
+          <enum>Qt::PlainText</enum>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QLabel" name="settingsSubtitle12">
+         <property name="role" stdset="0">
+          <string>settingsSubtitle</string>
+         </property>
+         <property name="text">
+          <string>Szabd személyre a GPTTranslator működését.</string>
+         </property>
+         <property name="textFormat">
+          <enum>Qt::PlainText</enum>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QPushButton" name="close_drawer_button">
+       <property name="minimumSize">
+        <size>
+         <width>148</width>
+         <height>0</height>
+        </size>
+       </property>
+       <property name="maximumSize">
+        <size>
+         <width>148</width>
+         <height>16777215</height>
+        </size>
+       </property>
+       <property name="text">
+        <string>Bezárás</string>
+       </property>
+       <property name="icon">
+        <iconset>:/close.png</iconset>
+       </property>
+       <property name="iconSize">
+        <size>
+         <width>24</width>
+         <height>24</height>
+        </size>
+       </property>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <widget class="QScrollArea" name="drawer_scroll">
+     <property name="widgetResizable">
+      <bool>true</bool>
+     </property>
+     <property name="frameShape">
+      <enum>QFrame::NoFrame</enum>
+     </property>
+     <widget class="QWidget" name="drawerContent13">
+      <property name="role" stdset="0">
+       <string>drawerContent</string>
+      </property>
+      <layout class="QHBoxLayout" name="settings_columns" stretch="1,1">
+       <property name="leftMargin">
+        <number>0</number>
+       </property>
+       <property name="topMargin">
+        <number>0</number>
+       </property>
+       <property name="rightMargin">
+        <number>0</number>
+       </property>
+       <property name="bottomMargin">
+        <number>0</number>
+       </property>
+       <property name="spacing">
+        <number>14</number>
+       </property>
+       <item>
+        <widget class="QFrame" name="general_settings_card">
+         <property name="role" stdset="0">
+          <string>settingsCard</string>
+         </property>
+         <layout class="QVBoxLayout" name="layout14" stretch="0,0,0,1,0,0,0,0,0">
+          <property name="leftMargin">
+           <number>18</number>
+          </property>
+          <property name="topMargin">
+           <number>10</number>
+          </property>
+          <property name="rightMargin">
+           <number>18</number>
+          </property>
+          <property name="bottomMargin">
+           <number>10</number>
+          </property>
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <layout class="QHBoxLayout" name="layout15" stretch="0,1">
+            <property name="leftMargin">
+             <number>0</number>
+            </property>
+            <property name="topMargin">
+             <number>0</number>
+            </property>
+            <property name="rightMargin">
+             <number>0</number>
+            </property>
+            <property name="bottomMargin">
+             <number>0</number>
+            </property>
+            <property name="spacing">
+             <number>14</number>
+            </property>
+            <item>
+             <widget class="QLabel" name="iconBadge16">
+              <property name="role" stdset="0">
+               <string>iconBadge</string>
+              </property>
+              <property name="minimumSize">
+               <size>
+                <width>52</width>
+                <height>52</height>
+               </size>
+              </property>
+              <property name="maximumSize">
+               <size>
+                <width>52</width>
+                <height>52</height>
+               </size>
+              </property>
+              <property name="pixmap">
+               <pixmap>:/settings.png</pixmap>
+              </property>
+              <property name="scaledContents">
+               <bool>true</bool>
+              </property>
+             </widget>
+            </item>
+            <item>
+             <layout class="QVBoxLayout" name="layout17">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>4</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="cardTitle18">
+                <property name="role" stdset="0">
+                 <string>cardTitle</string>
+                </property>
+                <property name="text">
+                 <string>Általános beállítások</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="secondaryText19">
+                <property name="role" stdset="0">
+                 <string>secondaryText</string>
+                </property>
+                <property name="text">
+                 <string>A program működésével kapcsolatos alapvető beállítások.</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+                <property name="wordWrap">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </item>
+          <item>
+           <widget class="QFrame" name="insetPanel20">
+            <property name="role" stdset="0">
+             <string>insetPanel</string>
+            </property>
+            <layout class="QHBoxLayout" name="layout21" stretch="0,1,0">
+             <property name="leftMargin">
+              <number>16</number>
+             </property>
+             <property name="topMargin">
+              <number>8</number>
+             </property>
+             <property name="rightMargin">
+              <number>16</number>
+             </property>
+             <property name="bottomMargin">
+              <number>8</number>
+             </property>
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="iconBadge22">
+               <property name="role" stdset="0">
+                <string>iconBadge</string>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>28</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>28</width>
+                 <height>28</height>
+                </size>
+               </property>
+               <property name="pixmap">
+                <pixmap>:/gamepad.png</pixmap>
+               </property>
+               <property name="scaledContents">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QVBoxLayout" name="layout23">
+               <property name="leftMargin">
+                <number>0</number>
+               </property>
+               <property name="topMargin">
+                <number>0</number>
+               </property>
+               <property name="rightMargin">
+                <number>0</number>
+               </property>
+               <property name="bottomMargin">
+                <number>0</number>
+               </property>
+               <property name="spacing">
+                <number>3</number>
+               </property>
+               <item>
+                <widget class="QLabel" name="item24">
+                 <property name="text">
+                  <string>A program legyen aktív</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QLabel" name="secondaryText25">
+                 <property name="role" stdset="0">
+                  <string>secondaryText</string>
+                 </property>
+                 <property name="text">
+                  <string>A GPTTranslator fusson a háttérben.</string>
+                 </property>
+                 <property name="textFormat">
+                  <enum>Qt::PlainText</enum>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QCheckBox" name="monitoring_enabled">
+               <property name="role" stdset="0">
+                <string>toggleSwitch</string>
+               </property>
+               <property name="minimumSize">
+                <size>
+                 <width>56</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="maximumSize">
+                <size>
+                 <width>56</width>
+                 <height>30</height>
+                </size>
+               </property>
+               <property name="accessibleName">
+                <string>A program legyen aktív</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLabel" name="item26">
+            <property name="text">
+             <string>Kézi prompt</string>
+            </property>
+            <property name="textFormat">
+             <enum>Qt::PlainText</enum>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPlainTextEdit" name="prompt_template">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>120</height>
+             </size>
+            </property>
+            <property name="maximumSize">
+             <size>
+              <width>16777215</width>
+              <height>152</height>
+             </size>
+            </property>
+            <property name="placeholderText">
+             <string>Ide kerül a kézi prompt.</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="item27">
+            <layout class="QVBoxLayout" name="layout28">
+             <property name="leftMargin">
+              <number>4</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>3</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="copy_response_to_clipboard">
+               <property name="text">
+                <string>A ChatGPT válasza kerüljön a vágólapra</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="secondaryText29">
+               <property name="role" stdset="0">
+                <string>secondaryText</string>
+               </property>
+               <property name="text">
+                <string>A fordítás eredménye automatikusan a vágólapra másolódik.</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="indent">
+                <number>49</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="item30">
+            <layout class="QVBoxLayout" name="layout31">
+             <property name="leftMargin">
+              <number>4</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>3</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="ocr_text_from_clipboard_image">
+               <property name="text">
+                <string>Szöveg kiolvasása képről</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="secondaryText32">
+               <property name="role" stdset="0">
+                <string>secondaryText</string>
+               </property>
+               <property name="text">
+                <string>OCR segítségével szöveg kinyerése a képekből.</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="indent">
+                <number>49</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="item33">
+            <layout class="QVBoxLayout" name="layout34">
+             <property name="leftMargin">
+              <number>4</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>3</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="webview_gpu_acceleration_enabled">
+               <property name="text">
+                <string>A ChatGPT nézet használja a GPU gyorsítást</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="secondaryText35">
+               <property name="role" stdset="0">
+                <string>secondaryText</string>
+               </property>
+               <property name="text">
+                <string>Gyorsabb és folyamatosabb működés a támogatott rendszereken.</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="indent">
+                <number>49</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="item36">
+            <layout class="QVBoxLayout" name="layout37">
+             <property name="leftMargin">
+              <number>4</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>3</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="nvidia_mouse_lag_fix_enabled">
+               <property name="toolTip">
+                <string>Induláskor automatikusan beállítja a program NVIDIA-profilját. A módosítás mentés után újraindítja a programot.</string>
+               </property>
+               <property name="text">
+                <string>NVIDIA egérakadás javítása</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="secondaryText38">
+               <property name="role" stdset="0">
+                <string>secondaryText</string>
+               </property>
+               <property name="text">
+                <string>A program saját NVIDIA-profiljában kikapcsolja a G-SYNC-et.</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="indent">
+                <number>49</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QWidget" name="item39">
+            <layout class="QVBoxLayout" name="layout40">
+             <property name="leftMargin">
+              <number>4</number>
+             </property>
+             <property name="topMargin">
+              <number>0</number>
+             </property>
+             <property name="rightMargin">
+              <number>4</number>
+             </property>
+             <property name="bottomMargin">
+              <number>0</number>
+             </property>
+             <property name="spacing">
+              <number>3</number>
+             </property>
+             <item>
+              <widget class="QCheckBox" name="screen_clip_hotkey_enabled">
+               <property name="toolTip">
+                <string>Csak a beállított képkivágási gyorsbillentyűvel készített kép kerül automatikusan fordításra.</string>
+               </property>
+               <property name="text">
+                <string>A Windows képkivágó nyíljon meg gyorsbillentyűvel</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="secondaryText41">
+               <property name="role" stdset="0">
+                <string>secondaryText</string>
+               </property>
+               <property name="text">
+                <string>A beépített Windows képkivágó megnyitása a képernyőképekhez.</string>
+               </property>
+               <property name="textFormat">
+                <enum>Qt::PlainText</enum>
+               </property>
+               <property name="wordWrap">
+                <bool>true</bool>
+               </property>
+               <property name="indent">
+                <number>49</number>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </item>
+       <item>
+        <layout class="QVBoxLayout" name="layout42" stretch="0,1">
+         <property name="leftMargin">
+          <number>0</number>
+         </property>
+         <property name="topMargin">
+          <number>0</number>
+         </property>
+         <property name="rightMargin">
+          <number>0</number>
+         </property>
+         <property name="bottomMargin">
+          <number>0</number>
+         </property>
+         <property name="spacing">
+          <number>14</number>
+         </property>
+         <item>
+          <widget class="QFrame" name="hotkey_settings_card">
+           <property name="role" stdset="0">
+            <string>settingsCard</string>
+           </property>
+           <layout class="QVBoxLayout" name="layout43">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="layout44" stretch="0,1">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>14</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="iconBadge45">
+                <property name="role" stdset="0">
+                 <string>iconBadge</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>52</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>52</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="pixmap">
+                 <pixmap>:/keyboard.png</pixmap>
+                </property>
+                <property name="scaledContents">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="layout46">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="cardTitle47">
+                  <property name="role" stdset="0">
+                   <string>cardTitle</string>
+                  </property>
+                  <property name="text">
+                   <string>Gyorsbillentyűk</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="secondaryText48">
+                  <property name="role" stdset="0">
+                   <string>secondaryText</string>
+                  </property>
+                  <property name="text">
+                   <string>Állítsd be a leggyakrabban használt műveletek gyorsbillentyűit.</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="insetPanel49">
+              <property name="role" stdset="0">
+               <string>insetPanel</string>
+              </property>
+              <layout class="QVBoxLayout" name="layout50">
+               <property name="leftMargin">
+                <number>16</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>6</number>
+               </property>
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <item>
+                <layout class="QHBoxLayout" name="layout51" stretch="1,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <layout class="QVBoxLayout" name="layout52">
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="item53">
+                     <property name="text">
+                      <string>Képkivágási gyorsbillentyű</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="secondaryText54">
+                     <property name="role" stdset="0">
+                      <string>secondaryText</string>
+                     </property>
+                     <property name="text">
+                      <string>A képernyőkép készítéséhez.</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="screen_clip_hotkey">
+                   <property name="minimumSize">
+                    <size>
+                     <width>150</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="toolTip">
+                    <string>Kattints ide, majd nyomd le a kívánt billentyűkombinációt vagy a Mouse 4 / Mouse 5 oldalsó egérgombot. Az AltGr külön módosítóként használható. Az Fn gombot a legtöbb billentyűzet nem továbbítja külön a Windowsnak; ilyenkor a gyártó programjában rendelj hozzá például egy F13–F24 billentyűt.</string>
+                   </property>
+                   <property name="placeholderText">
+                    <string>Nyomd le a kívánt gyorsgombot</string>
+                   </property>
+                   <property name="readOnly">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="separator55">
+                 <property name="role" stdset="0">
+                  <string>separator</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>16777215</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="layout56" stretch="1,0,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <layout class="QVBoxLayout" name="layout57">
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="item58">
+                     <property name="text">
+                      <string>Begépelési gyorsbillentyű</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="secondaryText59">
+                     <property name="role" stdset="0">
+                      <string>secondaryText</string>
+                     </property>
+                     <property name="text">
+                      <string>A memóriába mentett fordítás begépelése.</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="type_out_hotkey_enabled">
+                   <property name="toolTip">
+                    <string>Begépelési gyorsbillentyű engedélyezése</string>
+                   </property>
+                   <property name="accessibleName">
+                    <string>Begépelési gyorsbillentyű engedélyezése</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="type_out_hotkey">
+                   <property name="minimumSize">
+                    <size>
+                     <width>150</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="toolTip">
+                    <string>Kattints ide, majd nyomd le a kívánt billentyűkombinációt vagy a Mouse 4 / Mouse 5 oldalsó egérgombot. Az AltGr külön módosítóként használható. Az Fn gombot a legtöbb billentyűzet nem továbbítja külön a Windowsnak; ilyenkor a gyártó programjában rendelj hozzá például egy F13–F24 billentyűt.</string>
+                   </property>
+                   <property name="placeholderText">
+                    <string>Nyomd le a kívánt gyorsgombot</string>
+                   </property>
+                   <property name="readOnly">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+               <item>
+                <widget class="QFrame" name="separator60">
+                 <property name="role" stdset="0">
+                  <string>separator</string>
+                 </property>
+                 <property name="minimumSize">
+                  <size>
+                   <width>0</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                 <property name="maximumSize">
+                  <size>
+                   <width>16777215</width>
+                   <height>1</height>
+                  </size>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <layout class="QHBoxLayout" name="layout61" stretch="1,0,0">
+                 <property name="leftMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="topMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="rightMargin">
+                  <number>0</number>
+                 </property>
+                 <property name="bottomMargin">
+                  <number>5</number>
+                 </property>
+                 <property name="spacing">
+                  <number>0</number>
+                 </property>
+                 <item>
+                  <layout class="QVBoxLayout" name="layout62">
+                   <property name="leftMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="topMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="rightMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="bottomMargin">
+                    <number>0</number>
+                   </property>
+                   <property name="spacing">
+                    <number>4</number>
+                   </property>
+                   <item>
+                    <widget class="QLabel" name="item63">
+                     <property name="text">
+                      <string>Gyors chat gyorsbillentyű</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                    </widget>
+                   </item>
+                   <item>
+                    <widget class="QLabel" name="secondaryText64">
+                     <property name="role" stdset="0">
+                      <string>secondaryText</string>
+                     </property>
+                     <property name="text">
+                      <string>A gyors chat overlay megnyitása.</string>
+                     </property>
+                     <property name="textFormat">
+                      <enum>Qt::PlainText</enum>
+                     </property>
+                     <property name="wordWrap">
+                      <bool>true</bool>
+                     </property>
+                    </widget>
+                   </item>
+                  </layout>
+                 </item>
+                 <item>
+                  <widget class="QCheckBox" name="quick_chat_hotkey_enabled">
+                   <property name="toolTip">
+                    <string>Gyors chat gyorsbillentyű engedélyezése</string>
+                   </property>
+                   <property name="accessibleName">
+                    <string>Gyors chat gyorsbillentyű engedélyezése</string>
+                   </property>
+                  </widget>
+                 </item>
+                 <item>
+                  <widget class="QLineEdit" name="quick_chat_hotkey">
+                   <property name="minimumSize">
+                    <size>
+                     <width>150</width>
+                     <height>0</height>
+                    </size>
+                   </property>
+                   <property name="maximumSize">
+                    <size>
+                     <width>200</width>
+                     <height>16777215</height>
+                    </size>
+                   </property>
+                   <property name="toolTip">
+                    <string>Kattints ide, majd nyomd le a kívánt billentyűkombinációt vagy a Mouse 4 / Mouse 5 oldalsó egérgombot. Az AltGr külön módosítóként használható. Az Fn gombot a legtöbb billentyűzet nem továbbítja külön a Windowsnak; ilyenkor a gyártó programjában rendelj hozzá például egy F13–F24 billentyűt.</string>
+                   </property>
+                   <property name="placeholderText">
+                    <string>Nyomd le a kívánt gyorsgombot</string>
+                   </property>
+                   <property name="readOnly">
+                    <bool>true</bool>
+                   </property>
+                  </widget>
+                 </item>
+                </layout>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </widget>
+         </item>
+         <item>
+          <widget class="QFrame" name="overlay_settings_card">
+           <property name="role" stdset="0">
+            <string>settingsCard</string>
+           </property>
+           <layout class="QVBoxLayout" name="layout65">
+            <property name="leftMargin">
+             <number>18</number>
+            </property>
+            <property name="topMargin">
+             <number>10</number>
+            </property>
+            <property name="rightMargin">
+             <number>18</number>
+            </property>
+            <property name="bottomMargin">
+             <number>10</number>
+            </property>
+            <property name="spacing">
+             <number>10</number>
+            </property>
+            <item>
+             <layout class="QHBoxLayout" name="layout66" stretch="0,1">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>14</number>
+              </property>
+              <item>
+               <widget class="QLabel" name="iconBadge67">
+                <property name="role" stdset="0">
+                 <string>iconBadge</string>
+                </property>
+                <property name="minimumSize">
+                 <size>
+                  <width>52</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>52</width>
+                  <height>52</height>
+                 </size>
+                </property>
+                <property name="pixmap">
+                 <pixmap>:/monitor.png</pixmap>
+                </property>
+                <property name="scaledContents">
+                 <bool>true</bool>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <layout class="QVBoxLayout" name="layout68">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="cardTitle69">
+                  <property name="role" stdset="0">
+                   <string>cardTitle</string>
+                  </property>
+                  <property name="text">
+                   <string>Overlay beállítások</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="secondaryText70">
+                  <property name="role" stdset="0">
+                   <string>secondaryText</string>
+                  </property>
+                  <property name="text">
+                   <string>Az in-game overlay megjelenésének és viselkedésének beállításai.</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <widget class="QFrame" name="insetPanel71">
+              <property name="role" stdset="0">
+               <string>insetPanel</string>
+              </property>
+              <layout class="QVBoxLayout" name="layout72">
+               <property name="leftMargin">
+                <number>12</number>
+               </property>
+               <property name="topMargin">
+                <number>6</number>
+               </property>
+               <property name="rightMargin">
+                <number>12</number>
+               </property>
+               <property name="bottomMargin">
+                <number>6</number>
+               </property>
+               <property name="spacing">
+                <number>0</number>
+               </property>
+               <item>
+                <widget class="QWidget" name="item73">
+                 <layout class="QVBoxLayout" name="layout74">
+                  <property name="leftMargin">
+                   <number>4</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>4</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <widget class="QCheckBox" name="keep_chatgpt_in_background">
+                    <property name="text">
+                     <string>A ChatGPT maradjon háttérben, ne kapjon fókuszt</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="secondaryText75">
+                    <property name="role" stdset="0">
+                     <string>secondaryText</string>
+                    </property>
+                    <property name="text">
+                     <string>A játék megszakítása nélkül fusson a háttérben.</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="indent">
+                     <number>49</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+               <item>
+                <widget class="QWidget" name="item76">
+                 <layout class="QVBoxLayout" name="layout77">
+                  <property name="leftMargin">
+                   <number>4</number>
+                  </property>
+                  <property name="topMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="rightMargin">
+                   <number>4</number>
+                  </property>
+                  <property name="bottomMargin">
+                   <number>0</number>
+                  </property>
+                  <property name="spacing">
+                   <number>3</number>
+                  </property>
+                  <item>
+                   <widget class="QCheckBox" name="game_mode_enabled">
+                    <property name="text">
+                     <string>Játék mód csökkentse a háttérterhelést</string>
+                    </property>
+                   </widget>
+                  </item>
+                  <item>
+                   <widget class="QLabel" name="secondaryText78">
+                    <property name="role" stdset="0">
+                     <string>secondaryText</string>
+                    </property>
+                    <property name="text">
+                     <string>Automatikusan optimalizálja a működést játék közben.</string>
+                    </property>
+                    <property name="textFormat">
+                     <enum>Qt::PlainText</enum>
+                    </property>
+                    <property name="wordWrap">
+                     <bool>true</bool>
+                    </property>
+                    <property name="indent">
+                     <number>49</number>
+                    </property>
+                   </widget>
+                  </item>
+                 </layout>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="layout79" stretch="1,1,0">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <item>
+               <layout class="QVBoxLayout" name="layout80">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="item81">
+                  <property name="text">
+                   <string>Overlay láthatósága</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="secondaryText82">
+                  <property name="role" stdset="0">
+                   <string>secondaryText</string>
+                  </property>
+                  <property name="text">
+                   <string>Az overlay átlátszóságának mértéke.</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QSlider" name="overlay_opacity_slider">
+                <property name="minimumSize">
+                 <size>
+                  <width>170</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>300</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>100</number>
+                </property>
+                <property name="singleStep">
+                 <number>1</number>
+                </property>
+                <property name="orientation">
+                 <enum>Qt::Horizontal</enum>
+                </property>
+               </widget>
+              </item>
+              <item>
+               <widget class="QLabel" name="overlay_opacity_value_label">
+                <property name="minimumSize">
+                 <size>
+                  <width>45</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>45</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="text">
+                 <string>10%</string>
+                </property>
+                <property name="textFormat">
+                 <enum>Qt::PlainText</enum>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+            <item>
+             <layout class="QHBoxLayout" name="layout83" stretch="1,1">
+              <property name="leftMargin">
+               <number>0</number>
+              </property>
+              <property name="topMargin">
+               <number>0</number>
+              </property>
+              <property name="rightMargin">
+               <number>0</number>
+              </property>
+              <property name="bottomMargin">
+               <number>0</number>
+              </property>
+              <property name="spacing">
+               <number>10</number>
+              </property>
+              <item>
+               <layout class="QVBoxLayout" name="layout84">
+                <property name="leftMargin">
+                 <number>0</number>
+                </property>
+                <property name="topMargin">
+                 <number>0</number>
+                </property>
+                <property name="rightMargin">
+                 <number>0</number>
+                </property>
+                <property name="bottomMargin">
+                 <number>0</number>
+                </property>
+                <property name="spacing">
+                 <number>4</number>
+                </property>
+                <item>
+                 <widget class="QLabel" name="item85">
+                  <property name="text">
+                   <string>Overlay megjelenési ideje (másodperc)</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                 </widget>
+                </item>
+                <item>
+                 <widget class="QLabel" name="secondaryText86">
+                  <property name="role" stdset="0">
+                   <string>secondaryText</string>
+                  </property>
+                  <property name="text">
+                   <string>Mennyi ideig maradjon látható az overlay.</string>
+                  </property>
+                  <property name="textFormat">
+                   <enum>Qt::PlainText</enum>
+                  </property>
+                  <property name="wordWrap">
+                   <bool>true</bool>
+                  </property>
+                 </widget>
+                </item>
+               </layout>
+              </item>
+              <item>
+               <widget class="QSpinBox" name="overlay_duration_seconds">
+                <property name="minimumSize">
+                 <size>
+                  <width>170</width>
+                  <height>0</height>
+                 </size>
+                </property>
+                <property name="maximumSize">
+                 <size>
+                  <width>300</width>
+                  <height>16777215</height>
+                 </size>
+                </property>
+                <property name="minimum">
+                 <number>1</number>
+                </property>
+                <property name="maximum">
+                 <number>120</number>
+                </property>
+                <property name="singleStep">
+                 <number>1</number>
+                </property>
+                <property name="suffix">
+                 <string> mp</string>
+                </property>
+               </widget>
+              </item>
+             </layout>
+            </item>
+           </layout>
+          </widget>
+         </item>
+        </layout>
+       </item>
+      </layout>
+     </widget>
+    </widget>
+   </item>
+   <item>
+    <widget class="QFrame" name="settings_footer">
+     <property name="role" stdset="0">
+      <string>settingsFooter</string>
+     </property>
+     <layout class="QHBoxLayout" name="layout87" stretch="0,0,1,0,0">
+      <property name="leftMargin">
+       <number>16</number>
+      </property>
+      <property name="topMargin">
+       <number>7</number>
+      </property>
+      <property name="rightMargin">
+       <number>6</number>
+      </property>
+      <property name="bottomMargin">
+       <number>7</number>
+      </property>
+      <property name="spacing">
+       <number>14</number>
+      </property>
+      <item>
+       <widget class="QLabel" name="iconBadge88">
+        <property name="role" stdset="0">
+         <string>iconBadge</string>
+        </property>
+        <property name="minimumSize">
+         <size>
+          <width>46</width>
+          <height>46</height>
+         </size>
+        </property>
+        <property name="maximumSize">
+         <size>
+          <width>46</width>
+          <height>46</height>
+         </size>
+        </property>
+        <property name="pixmap">
+         <pixmap>:/activity.png</pixmap>
+        </property>
+        <property name="scaledContents">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <layout class="QVBoxLayout" name="layout89">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+        <property name="spacing">
+         <number>2</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="cardTitle90">
+          <property name="role" stdset="0">
+           <string>cardTitle</string>
+          </property>
+          <property name="text">
+           <string>Állapot</string>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::PlainText</enum>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="secondaryText91">
+          <property name="role" stdset="0">
+           <string>secondaryText</string>
+          </property>
+          <property name="text">
+           <string>Az alkalmazás jelenlegi állapota.</string>
+          </property>
+          <property name="textFormat">
+           <enum>Qt::PlainText</enum>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QFrame" name="state_box">
+        <property name="role" stdset="0">
+         <string>insetPanel</string>
+        </property>
+        <layout class="QVBoxLayout" name="layout92">
+         <property name="leftMargin">
+          <number>14</number>
+         </property>
+         <property name="topMargin">
+          <number>5</number>
+         </property>
+         <property name="rightMargin">
+          <number>14</number>
+         </property>
+         <property name="bottomMargin">
+          <number>5</number>
+         </property>
+         <property name="spacing">
+          <number>1</number>
+         </property>
+         <item>
+          <widget class="QLabel" name="last_run_label">
+           <property name="role" stdset="0">
+            <string>secondaryText</string>
+           </property>
+           <property name="text">
+            <string>Még nincs futási állapot.</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+         <item>
+          <widget class="QLabel" name="status_label">
+           <property name="role" stdset="0">
+            <string>secondaryText</string>
+           </property>
+           <property name="text">
+            <string>Indulásra kész.</string>
+           </property>
+           <property name="textFormat">
+            <enum>Qt::PlainText</enum>
+           </property>
+           <property name="wordWrap">
+            <bool>true</bool>
+           </property>
+          </widget>
+         </item>
+        </layout>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="save_settings_button">
+        <property name="role" stdset="0">
+         <string>primaryButton</string>
+        </property>
+        <property name="text">
+         <string>Beállítások mentése</string>
+        </property>
+        <property name="icon">
+         <iconset>:/download.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>24</width>
+          <height>24</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QPushButton" name="reset_defaults_button">
+        <property name="text">
+         <string>Alapértékek visszaállítása</string>
+        </property>
+        <property name="icon">
+         <iconset>:/reset.png</iconset>
+        </property>
+        <property name="iconSize">
+         <size>
+          <width>24</width>
+          <height>24</height>
+         </size>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+</ui>

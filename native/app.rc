@@ -1,0 +1,26 @@
+#pragma code_page(65001)
+1 ICON "gpttranslator/assets/icon.ico"
+1 VERSIONINFO
+FILEVERSION 6,2,0,0
+PRODUCTVERSION 6,2,0,0
+FILEOS 0x40004
+FILETYPE 1
+BEGIN
+ BLOCK "StringFileInfo"
+ BEGIN
+  BLOCK "040E04B0"
+  BEGIN
+   VALUE "CompanyName", "ColorsASD\0"
+   VALUE "FileDescription", "GPTTranslator\0"
+   VALUE "FileVersion", "6.2\0"
+   VALUE "InternalName", "GPTTranslator\0"
+   VALUE "OriginalFilename", "GPTTranslator.exe\0"
+   VALUE "ProductName", "GPTTranslator\0"
+   VALUE "ProductVersion", "6.2\0"
+  END
+ END
+ BLOCK "VarFileInfo"
+ BEGIN
+  VALUE "Translation", 0x040E, 1200
+ END
+END

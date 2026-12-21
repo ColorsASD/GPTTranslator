@@ -1,0 +1,155 @@
+{
+  "baseline": "11cadcddcb0d8e07bf3c5a41034aad9003b1d3fe",
+  "samples": [
+    {
+      "name": "wait",
+      "expected": "Ők a főbejáratnál várnak.",
+      "actual": "Ök a fóbejáratnál várnak.",
+      "character_errors": 2,
+      "expected_characters": 25,
+      "font": "segoeui.ttf",
+      "font_size": 28,
+      "dark": true
+    },
+    {
+      "name": "shield",
+      "expected": "A pajzs még öt másodpercig véd.",
+      "actual": "A pajzs még öt másodpercig véd.",
+      "character_errors": 0,
+      "expected_characters": 31,
+      "font": "arial.ttf",
+      "font_size": 23,
+      "dark": false
+    },
+    {
+      "name": "guild",
+      "expected": "[Guild] Kész a csapat? Indulunk!",
+      "actual": "[Guild] Kész a csapat? Indulunk!",
+      "character_errors": 0,
+      "expected_characters": 32,
+      "font": "consola.ttf",
+      "font_size": 24,
+      "dark": true
+    },
+    {
+      "name": "info",
+      "expected": "Üzenet érkezett a csoportba.",
+      "actual": "Üzenet érkezett a csoportba.",
+      "character_errors": 0,
+      "expected_characters": 28,
+      "font": "segoeuib.ttf",
+      "font_size": 26,
+      "dark": false
+    },
+    {
+      "name": "chest",
+      "expected": "Nyisd ki a ládát a lépcső alatt.",
+      "actual": "Nyisd ki a ládát a lépcső alatt.",
+      "character_errors": 0,
+      "expected_characters": 32,
+      "font": "arial.ttf",
+      "font_size": 30,
+      "dark": true
+    },
+    {
+      "name": "vowels",
+      "expected": "Öt kis őz állt az út szélén.",
+      "actual": "öt kis őz állt az út szélén.",
+      "character_errors": 1,
+      "expected_characters": 28,
+      "font": "arial.ttf",
+      "font_size": 35,
+      "dark": false
+    },
+    {
+      "name": "market",
+      "expected": "A kereskedő új tárgyakat kínál.",
+      "actual": "A kereskedő új tárgyakat kínál.",
+      "character_errors": 0,
+      "expected_characters": 31,
+      "font": "tahoma.ttf",
+      "font_size": 24,
+      "dark": true
+    },
+    {
+      "name": "coords",
+      "expected": "Coordinates: X -134, Y 68, Z 209.",
+      "actual": "Coordinates:\nX\n-134,\nY 68,\nz 2e9.",
+      "character_errors": 6,
+      "expected_characters": 33,
+      "font": "consola.ttf",
+      "font_size": 21,
+      "dark": true
+    },
+    {
+      "name": "healing",
+      "expected": "I'm healing, cover the door!",
+      "actual": "I'm healing, cover the door!",
+      "character_errors": 0,
+      "expected_characters": 28,
+      "font": "arial.ttf",
+      "font_size": 26,
+      "dark": false
+    },
+    {
+      "name": "food",
+      "expected": "I have 12 apples and 3 loaves of bread.",
+      "actual": "I have 12 apples and 3 loaves of bread.",
+      "character_errors": 0,
+      "expected_characters": 39,
+      "font": "segoeui.ttf",
+      "font_size": 24,
+      "dark": true
+    },
+    {
+      "name": "spawn",
+      "expected": "Meet me near the red tower.",
+      "actual": "Meet me near the red tower.",
+      "character_errors": 0,
+      "expected_characters": 27,
+      "font": "segoeuib.ttf",
+      "font_size": 30,
+      "dark": false
+    },
+    {
+      "name": "timer",
+      "expected": "Next wave in 00:45",
+      "actual": "Next wave in 00:45",
+      "character_errors": 0,
+      "expected_characters": 18,
+      "font": "arial.ttf",
+      "font_size": 23,
+      "dark": true
+    },
+    {
+      "name": "pvp",
+      "expected": "Don't attack until I give the signal.",
+      "actual": "Don't attack until I give the signal.",
+      "character_errors": 0,
+      "expected_characters": 37,
+      "font": "tahoma.ttf",
+      "font_size": 22,
+      "dark": false
+    },
+    {
+      "name": "command",
+      "expected": "/msg Blue_Fox meet at spawn",
+      "actual": "/msg Blue_Fox meet at spawn",
+      "character_errors": 0,
+      "expected_characters": 27,
+      "font": "consola.ttf",
+      "font_size": 26,
+      "dark": true
+    },
+    {
+      "name": "party",
+      "expected": "/party invite Storm_84",
+      "actual": "/party invite Storm_84",
+      "character_errors": 0,
+      "expected_characters": 22,
+      "font": "consola.ttf",
+      "font_size": 24,
+      "dark": false
+    }
+  ]
+}

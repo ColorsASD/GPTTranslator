@@ -2,7 +2,7 @@
 
 ## Naplók helye és működése
 
-A normál alkalmazás automatikusan JSONL eseménynaplót ír a `%LOCALAPPDATA%\GPTTranslator\logs` könyvtárba. A Beállítások `Naplómappa megnyitása` gombja ezt a könyvtárat nyitja meg. A napló nem kerül feltöltésre.
+A normál alkalmazás automatikusan JSONL eseménynaplót ír a `%LOCALAPPDATA%\GPTTranslator\logs` könyvtárba. A Beállítások állapotmezőjére jobb gombbal kattintva a `Naplómappa megnyitása` menüpont ezt a könyvtárat nyitja meg. A napló nem kerül feltöltésre.
 
 Az aktuális fájl `gpttranslator.jsonl`. Az 5 MiB-os korlát elérésekor az előző fájl `.1` végződést kap; összesen öt korábbi fájl marad meg. A lemezírás külön háttérszálon fut, legfeljebb 4096 várakozó eseménnyel. A megtelt sor és a helyreállt lemezírás saját eseményt kap. Naplózási hiba nem állíthatja le a fordítást.
 
@@ -10,7 +10,7 @@ Minden sor helyi időzónás időbélyeget, folyamatazonosítót, szálazonosít
 
 ## Rögzített események
 
-- alkalmazásindulás, Qt-importhiba, példánykezelés, kilépés és kezeletlen Python-kivételek
+- alkalmazásindulás, a Qt felület elkészülte, példánykezelés, kilépés és a Rust `panic` eseményei
 - ablak és böngésző betöltése, aktív vagy pihentetett állapot, háttérmód, újratöltés és böngészőfolyamat-leállás
 - gyorsgombok regisztrálása, műveletindítás, várakoztatás, elutasítás és Windows-hibakódok
 - képkivágási engedély, lejárat, kép mérete, előkészítési idő, sorba állítás és sorbetelés
@@ -24,22 +24,22 @@ A `runtime.snapshot` esemény 15 másodpercenként az alkalmazás és a megjelen
 
 ## Tartalomvédelem
 
-A napló csak engedélyezett számlálókat, állapotjelöléseket és időtartamokat fogad el. Fordítás, prompt, OCR-szöveg, kép, vágólaptartalom, cookie, token, jelszó, teljes webcím és helyi fájlút nem kerül bele. A böngésző és a Qt által kiírt üzenetekből a súlyosság és a hossz marad meg. Kivételnél a típus, ismert forrásmodul, függvénynév és sorszám szerepel, a nyers hibaüzenet és a forrássor nem.
+A napló csak engedélyezett számlálókat, állapotjelöléseket és időtartamokat fogad el. Fordítás, prompt, OCR-szöveg, kép, vágólaptartalom, cookie, token, jelszó, teljes webcím és helyi fájlút nem kerül bele. A böngésző és a Qt által kiírt üzenetekből a súlyosság és a hossz marad meg. A `rust.panic` esemény a forrás típusát és az elérhető sorszámot tartalmazza. A program a nyers hibaüzenetet és a forrássort kihagyja az eseménynaplóból.
 
-A napló nem rögzíti az összes lenyomott billentyűt: kizárólag az alkalmazás saját gyorsgombjaihoz tartozó műveleteket követi. Az offline önteszt és a staging külön ideiglenes naplómappát használ, a normál profilt nem éri el. A PyInstaller Python előtti bootloaderhibája nem jut el ehhez a naplózóhoz; ilyen esetben a Windows alkalmazáseseményeit is meg kell nézni.
+A napló nem rögzíti az összes lenyomott billentyűt: kizárólag az alkalmazás saját gyorsgombjaihoz tartozó műveleteket követi. Az offline önteszt és a staging külön ideiglenes naplómappát használ, a normál profilt nem éri el. A csomag kibontása, a futtatókörnyezet ellenőrzése, a Qt-kötés betöltése és a profilmappa előkészítése a napló indítása előtt történik. Ilyen hibánál az indítási hibaablakot és a Windows alkalmazáseseményeit is ellenőrizd.
 
 ## Hibakeresés
 
 Hibánál jegyezd meg az időpontot és a műveletet. A kérés `request_id` mezőjével látszik, hogy a folyamat a kivágás, a csatolás, a küldés, a válasz vagy a begépelés szakaszában állt meg. Az előző fájlokat is meg kell tartani, mert a kérés kezdete már forgatott naplóba kerülhetett.
 
 ```powershell
-.\.venv313\Scripts\python.exe tools\read_diagnostics.py --last 200
-.\.venv313\Scripts\python.exe tools\read_diagnostics.py --level ERROR --last 50
-.\.venv313\Scripts\python.exe tools\read_diagnostics.py --request-id <request_id>
-.\.venv313\Scripts\python.exe tools\read_diagnostics.py --summary
+cargo run --locked --bin read-diagnostics -- --last 200
+cargo run --locked --bin read-diagnostics -- --level ERROR --last 50
+cargo run --locked --bin read-diagnostics -- --request-id '00000000000000000000000000000000'
+cargo run --locked --bin read-diagnostics -- --summary
 ```
 
-A naplóolvasó a forgatott fájlokat időrendben olvassa. A hibás vagy félbeszakadt sorokat kihagyja és jelzi; a napló tartalmát nem módosítja.
+Az azonosító helyére a keresett kérés 32 karakteres `request_id` értékét írd. A naplóolvasó a forgatott fájlokat időrendben olvassa. A hibás vagy félbeszakadt sorokat kihagyja és jelzi; a napló tartalmát nem módosítja.
 
 ## Javított működés
 

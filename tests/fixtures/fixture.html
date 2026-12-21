@@ -1,0 +1,31 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><title>Offline staging – nem a ChatGPT szolgáltatás</title></head>
+<body><h1>GPTTranslator offline önteszt</h1><main id="conversation"></main>
+<form><div data-testid="composer"><textarea id="prompt-textarea"></textarea>
+<input id="attachment" type="file" accept="image/*">
+<button data-testid="send-button" type="submit" aria-label="Send message">Send</button>
+</div></form><script>
+const composer = document.querySelector('textarea'), send = document.querySelector('button');
+const attachment = document.querySelector('#attachment');
+document.body.dataset.submitCount = '0';
+attachment.addEventListener('change', () => {
+  const preview = document.createElement('img');
+  preview.src = URL.createObjectURL(attachment.files[0]); document.querySelector('form').append(preview);
+});
+document.querySelector('form').addEventListener('submit', event => {
+  event.preventDefault();
+  document.body.dataset.submitCount = String(Number(document.body.dataset.submitCount) + 1);
+  document.body.dataset.fileCount = String(attachment.files.length);
+  const user = document.createElement('div'); user.dataset.messageAuthorRole = 'user';
+  user.textContent = composer.value || '[kép]'; document.querySelector('main').append(user);
+  composer.value = ''; attachment.value = '';
+  for (const preview of document.querySelectorAll('form img')) { URL.revokeObjectURL(preview.src); preview.remove(); }
+  send.setAttribute('aria-label', 'Stop'); send.dataset.testid = 'stop-button';
+  const answer = document.createElement('div'); answer.dataset.messageAuthorRole = 'assistant';
+  answer.setAttribute('aria-busy', 'true'); answer.textContent = 'Thinking...';
+  document.querySelector('main').append(answer);
+  setTimeout(() => {
+    answer.textContent = 'Offline fordítás elkészült.'; answer.setAttribute('aria-busy', 'false');
+    send.setAttribute('aria-label', 'Send message'); send.dataset.testid = 'send-button';
+  }, 60);
+});</script></body></html>

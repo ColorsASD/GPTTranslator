@@ -54,41 +54,42 @@ A GPTTranslator egy önálló Windows asztali alkalmazás, amely a `chatgpt.com`
 
 ## Projektstruktúra
 
-- `main.py`: a program belépési pontja
-- `build.ps1`: `.exe` build PowerShellből
-- `requirements.txt`: Python függőségek
-- `gpttranslator/`: az alkalmazás forráskódja és assetjei
+- A `src/main.rs` indítja a Rust alkalmazást. A `src/app.rs` kezeli az ablak eseményeit és a fordítási folyamatot.
+- A `src/input.rs` kezeli a Windows-gyorsgombokat, a képkivágó indítását és a begépelést.
+- A `src/ocr/` tartalmazza a képfeldolgozást, a RapidOCR-modellek futtatását és a Windows OCR kezelését.
+- A `src/nvidia/` kezeli az NVIDIA alkalmazásprofilt. A `src/config.rs` és a `src/log.rs` végzi a helyi adatkezelést és a naplózást.
+- A `native/` könyvtárban vannak a Qt Designer űrlapok és a Qt 6 C++ kötései. A meglévő böngészőautomatizálás a `gpttranslator/automation.js` fájlban maradt.
+- A `build.ps1` készíti az egyfájlos Windows-programot. A `Cargo.lock` rögzíti a Rust-függőségek pontos verzióit.
 
 A szürke felület felépítése, működése és az elkülönített előnézet készítése a [felületi leírásban](docs/design.md) szerepel.
 
 ## Futtatás fejlesztés közben
 
-1. Hozz létre külön környezetet a frissített Python 3.13 futtatóval:
-   `py -3.13 -m venv .venv313`
-2. Telepítsd az ellenőrzött függőségeket:
-   `.\.venv313\Scripts\python.exe -m pip install -r requirements-lock.txt`
-3. Indítsd el a programot:
-   `.\.venv313\Scripts\python.exe main.py`
+A fordításhoz x64-es Windows, a Visual Studio 2022 C++ fejlesztői eszközei, Windows SDK, Rust MSVC és Qt 6.11.2 szükséges a WebEngine modullal. A `QTDIR` a `msvc2022_64` könyvtárra mutasson. A kész program futtatásához nincs szükség külön Python-, Rust- vagy Qt-telepítésre.
 
-A `requirements.txt` a függőségek általános követelményeit, a `requirements-lock.txt` a Windows/Python 3.13.15 környezetben ellenőrzött pontos verziókat tartalmazza. A Windows OCR a karbantartott WinRT csomagokat használja. Verziófrissítés után a teszteket és a biztonsági auditot újra kell futtatni. A korábbi `.venv` környezet megmaradt; az új kiadás a `.venv313` környezetből készül.
+A projekt gyökérmappájában, x64-es fejlesztői PowerShellben futtasd a következő parancsokat.
+
+```powershell
+.\tools\prepare-runtime.ps1
+.\tools\build-qt.ps1
+cargo run --locked --bin GPTTranslator
+```
+
+A fejlesztőkörnyezet beállítása és az elkülönített próbák leírása a [telepítési útmutatóban](docs/deployment.md) szerepel.
 
 ## Exe készítése
 
-PowerShellből a projekt gyökérmappájában:
-
 ```powershell
-.\build.ps1 -PythonExecutable .\.venv313\Scripts\python.exe
+.\build.ps1
 ```
 
-Az elkészült egyfájlos program a `dist\GPTTranslator.exe` fájlba kerül.
-
-Elkülönített tesztbuild a korábbi program felülírása nélkül:
+Az elkészült egyfájlos program alapértelmezés szerint a `dist\GPTTranslator.exe` fájlba kerül. A korábbi példány megtartásához külön kimeneti mappa adható meg.
 
 ```powershell
-.\build.ps1 -PythonExecutable .\.venv313\Scripts\python.exe -OutputDirectory dist\staging\verified -SkipDependencyInstall
+.\build.ps1 -OutputDirectory dist\rust -Full -SelfTestSeconds 120
 ```
 
-A `-SkipDependencyInstall` kapcsolót csak előzetesen telepített és ellenőrzött környezettel használd. Sikertelen build nem írja felül a korábbi programot.
+A build ellenőrzi a becsomagolt alkalmazást, majd a program mellé menti a `build-manifest.json` és a `self-test.json` fájlt. A `-ModelDirectory` kapcsolóval a három helyi ONNX-modell is megadható a motorpróbához. A `-SkipDependencyInstall` csak feltöltött helyi gyorsítótárral használható.
 
 ## Korábbi adatok átvétele
 
@@ -98,7 +99,7 @@ Az átnevezés utáni első indítás előtt teljesen zárd be a régi programot
 
 Az átnevezés, az új ikon, a profilátvétel és az EXE ellenőrzésének eredménye az [átnevezési jelentésben](docs/rebranding.md) szerepel.
 
-A végleges v6.1 kiadás tesztjeit, EXE-hash-ét és csomagellenőrzését a [kiadási jelentés](docs/release-v6.1.md) rögzíti.
+A végleges v6.2 kiadás tesztjeit, EXE-hash-ét és csomagellenőrzését a [kiadási jelentés](docs/release-v6.2.md) rögzíti. A korábbi Python-változat eredményei a [v6.1 kiadási jelentésében](docs/release-v6.1.md) szerepelnek.
 
 ## Használat
 
@@ -115,7 +116,7 @@ A végleges v6.1 kiadás tesztjeit, EXE-hash-ét és csomagellenőrzését a [ki
 ## Fontos beállítások
 
 - a `Szöveg kiolvasása képről` beállítás alapból aktív
-- az OCR alacsony prioritású háttérszálon fut, a RapidOCR és az OpenCV számításai egy szálra korlátozottak, hogy kevesebb processzoridőt vegyenek el a játéktól
+- az OCR alacsony prioritású háttérszálon fut, az ONNX Runtime munkamenetei egy-egy számítási szálat használnak, hogy kevesebb processzoridőt vegyenek el a játéktól
 - az OCR-re várakozás közben a program folyamatosan kezeli a bemeneti eseményeket; globális egérfigyelést csak Mouse 4–5 gyorsgomb használatakor vagy gyorsgomb rögzítése közben tart fenn
 - az automatikus képfordítás csak a saját képkivágási gyorsbillentyűhöz tartozik; az `Esc` megszakítja a várakozást, a következő kivágásra legfeljebb 45 másodperc áll rendelkezésre
 - ha a GPU gyorsítás állapota megváltozik és elmented a beállításokat, a program automatikusan újraindul
@@ -139,7 +140,7 @@ A hangbeszélgetéshez mikrofonhozzáférés szükséges. A fejhallgató hangkim
 
 ## Esemény- és hibanaplózás
 
-- a naplózás automatikusan aktív; a Beállítások `Naplómappa megnyitása` gombja nyitja meg a helyi naplókat
+- a naplózás automatikusan aktív. A Beállítások állapotmezőjére jobb gombbal kattintva érhető el a `Naplómappa megnyitása` menüpont
 - a naplók helye `%LOCALAPPDATA%\GPTTranslator\logs`, az aktuális fájl `gpttranslator.jsonl`
 - minden kérés saját azonosítót kap; a gyorsgomb, a kivágás, az OCR, a csatolás, a küldés, a válasz és a begépelés eseményei időrendben követhetők
 - 15 másodpercenként CPU-, memória- és eseményhurok-adatok is készülnek az alkalmazásról és a böngésző megjelenítő folyamatáról
@@ -175,21 +176,22 @@ Az elakadt képküldés újrapróbálása és a kilépés közben megszaladó el
 ## Ellenőrzés és telepítés
 
 ```powershell
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -v
-node --test tests\test_automation.cjs
+.\tools\test.ps1 -Full
 ```
 
-A tesztek helyi DOM-mintával és elkülönített adatokkal futnak; nem küldenek ChatGPT-üzenetet. A JavaScript tesztekhez Node.js szükséges, az elkészült program futtatásához nem.
+A parancs ellenőrzi a formázást, lefuttatja a Clippy, a Rust és a JavaScript vizsgálatait, majd elindítja a Qt WebEngine offline öntesztjét. A JavaScript-tesztekhez Node.js szükséges. A `build\checks` mappába kerül a jelentés és a felületi előnézet.
 
-A kész EXE külön offline önteszttel is ellenőrizhető:
+A kész EXE a hozzá tartozó jegyzékkel együtt külön is ellenőrizhető.
 
 ```powershell
-& '.\dist\staging\verified\GPTTranslator.exe' --self-test-report '.\dist\staging\verified\self-test.json' --self-test-duration 120
+.\tools\verify-build.ps1 -Exe .\dist\rust\GPTTranslator.exe -Full -Seconds 120
 ```
 
-A jelentésben a `passed: true` és a sikeres kilépési kód jelzi a lefutást. Az önteszt nem nyitja meg a normál profilt, nem használja a rendszer vágólapját, nem regisztrál globális gyorsbillentyűt, és a mintalap külső hálózati kéréseit blokkolja. Az offline képpróba a csatolást ellenőrzi, az OCR minőségét külön mérjük. Az NVIDIA-illesztőprogram profiljait az önteszt és a `--staging` mód sem módosítja; a forrásból indított Python-programban az automatikus profilkezelés nem fut.
+Az offline önteszt ideiglenes profilt, memóriában tartott vágólapot és helyi HTML-mintákat használ. A webes hálózati kéréseket blokkolja. A mikrofonpróba szintetikus hangot használ. Az önteszt és a `--staging` mód nem módosít NVIDIA-profilt. A forrásból indított fejlesztői változatban az automatikus profilkezelés sem fut.
 
-A `--staging` kapcsoló ideiglenes profillal nyitja meg az élő ChatGPT-t, kikapcsolt figyeléssel és rendszerintegrációk nélkül. A sütik csak a memóriában maradnak. Ez a helyi alkalmazás tesztmódja, nem az OpenAI belső tesztkörnyezete; a kézzel elküldött szöveg az élő szolgáltatáshoz kerül.
+A `--staging` kapcsoló ideiglenes profillal nyitja meg az élő ChatGPT-t, kikapcsolt figyeléssel és rendszerintegrációk nélkül. A kézzel elküldött szöveg az élő szolgáltatáshoz kerül. A `--staging-report` kapcsolóval a kezdőoldal és az üzenetmező betöltése küldés nélkül vizsgálható.
+
+- [A Rust változat ellenőrzése és összehasonlítása a 6.1-es programmal](docs/rust-ellenorzes.md)
 
 - [Korábbi változtatások leírása](docs/history/pre-gpttranslator/docs/changes.md)
 - [Telepítési útmutató](docs/deployment.md)

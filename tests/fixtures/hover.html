@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="icon" href="data:,"><style>
+body{margin:0;font:16px sans-serif;background:#171717;color:white}
+#rail{position:absolute;left:0;top:0;width:70px;height:500px;background:#303030}
+#home{position:absolute;left:10px;top:40px;width:48px;height:48px}
+#cssTooltip{position:absolute;left:65px;top:44px;display:none;background:#555;padding:8px}
+@media(hover:hover) and (pointer:fine){#home:hover + #cssTooltip{display:block}}
+#menu{position:absolute;left:72px;top:100px;display:none;background:#444;padding:8px}
+</style></head><body><nav id="rail"><button id="home">⌂</button><span id="cssTooltip">Kezdőlap</span>
+<div id="menu">Oldalmenü</div></nav><script>
+window.hoverEvents={pointerenter:0,mouseenter:0,pointermove:0,mouseleave:0};
+window.lastPointer={};
+const home=document.getElementById('home'), menu=document.getElementById('menu');
+for(const type of ['pointerenter','mouseenter','pointermove','mouseleave'])
+ home.addEventListener(type,event=>{window.hoverEvents[type]++;if(type==='pointermove')window.lastPointer={trusted:event.isTrusted,type:event.pointerType}; if(type==='mouseenter' && matchMedia('(hover:hover) and (pointer:fine)').matches)menu.style.display='block';if(type==='mouseleave')menu.style.display='none';});
+window.hoverSnapshot=()=>({events:{...window.hoverEvents},cssHover:home.matches(':hover'),
+ pointer:{...window.lastPointer},
+ cssTooltip:getComputedStyle(document.getElementById('cssTooltip')).display,
+ menu:getComputedStyle(menu).display,
+ hoverMedia:matchMedia('(hover:hover)').matches,
+ pointerFine:matchMedia('(pointer:fine)').matches});
+</script></body></html>

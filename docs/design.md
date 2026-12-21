@@ -57,17 +57,14 @@ A fókuszban jelentkező egérakadás javításához a kész EXE normál indulá
 
 ## Ellenőrzés és előnézet
 
-Az előnézet külön ideiglenes beállítás- és böngészőprofillal, hálózat, Windows-vágólap és globális gyorsbillentyűk nélkül készül. A felület tényleges Qt-vezérlőinek renderelése történik. A webnézetben egyszerű helyi HTML szerepel a „ChatGPT nézet helye – offline felületi előnézet” felirattal; ez a program elrendezését mutatja, nem az élő ChatGPT oldal tartalmát. A `browser-desktop.png`, `browser-compact.png`, `settings-desktop.png` és `settings-compact.png` képek a `dist/browser-home-preview` mappába kerülnek.
+Az önteszt a tényleges Qt-vezérlőket jeleníti meg, külön ideiglenes beállítás- és böngészőprofillal, hálózat, Windows-vágólap és globális gyorsbillentyűk nélkül. A webnézetben helyi HTML szerepel a „ChatGPT nézet helye – offline felületi előnézet” felirattal.
 
 ```powershell
-.\.venv313\Scripts\python.exe tools\preview_design.py --output dist\browser-home-preview
-.\.venv313\Scripts\python.exe tools\preview_design.py --quick-chat-only --output dist\quick-chat-preview
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -p test_design_ui.py -v
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -p test_browser_hover.py -v
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -v
-node --test tests\test_automation.cjs
-.\build.ps1 -PythonExecutable .\.venv313\Scripts\python.exe -OutputDirectory dist\staging\browser-home -SkipDependencyInstall
+.\tools\test.ps1 -Full
 ```
 
+A `build\checks\preview` mappába kerül a `browser-desktop.png`, a `browser-compact.png`, a `settings-desktop.png` és a `settings-compact.png`. A gyors chat képei mellett a `quick-chat-layouts.json` tartalmazza a panel helyét, méretét és a vezérlők ellenőrzését. A nyolc állapotot a próba a 6.1-es változattal készített [elrendezési mintához](../tests/fixtures/quick-chat-layouts.json) hasonlítja.
+
+A kész program saját előnézetei a build `-PreviewDirectory` kapcsolójával vagy az EXE `--self-test-preview` kapcsolójával menthetők. A [telepítési útmutató](deployment.md) tartalmazza a teljes parancsokat.
 
 A korábbi felületi próbák, kiadási hash-ek és helyi EXE-útvonalak a [történeti felületi leírásban](history/pre-gpttranslator/docs/design.md) maradtak meg. Ezek az átnevezés előtti buildhez tartoznak.

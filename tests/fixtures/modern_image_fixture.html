@@ -1,0 +1,64 @@
+<!doctype html><html lang="hu"><head><meta charset="utf-8">
+<link rel="icon" href="data:,"><title>Offline képes szerepfejléc-próba</title>
+<style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}</style></head>
+<body><main id="conversation">
+<div><h4 class="sr-only">You said:</h4>
+<div data-chatgpt-search-unit-key="history-user-unit" data-chatgpt-search-message-ids='["history-user"]'>
+<div data-user-message-bubble>Korábbi kérés.</div></div></div>
+<div data-chatgpt-search-unit-key="history-assistant-unit" data-chatgpt-search-message-ids='["history-assistant"]'>
+<h4 class="sr-only" data-conversation-role="assistant">ChatGPT said:</h4>
+<div data-markdown-text-style>Korábbi kész válasz.</div></div>
+</main><form><div data-testid="composer"><textarea id="prompt-textarea"></textarea>
+<input id="attachment" type="file" accept="image/*">
+<button data-testid="send-button" type="submit" aria-label="Send message">Send</button>
+</div></form><script>
+const composer=document.querySelector('textarea'), send=document.querySelector('button');
+const attachment=document.querySelector('#attachment');
+document.body.dataset.submitCount='0';
+attachment.addEventListener('change',()=>{
+  const preview=document.createElement('img');
+  preview.src=URL.createObjectURL(attachment.files[0]); document.querySelector('form').append(preview);
+});
+document.querySelector('form').addEventListener('submit',event=>{
+  event.preventDefault(); const count=Number(document.body.dataset.submitCount)+1;
+  document.body.dataset.submitCount=String(count);
+  document.body.dataset.fileCount=String(attachment.files.length);
+  document.body.dataset.promptLength=String(composer.value.length);
+  document.body.dataset.finished='false';
+  const turn=document.createElement('div'), user=document.createElement('div');
+  const heading=document.createElement('h4');
+  heading.className='sr-only'; heading.textContent='You said:'; user.append(heading);
+  const content=document.createElement('div');
+  content.dataset.chatgptSearchUnitKey='modern-user-unit-'+count;
+  content.dataset.chatgptSearchMessageIds=JSON.stringify(['modern-user-'+count]);
+  if(attachment.files.length){
+    const imageWrapper=document.createElement('div'), imageButton=document.createElement('div');
+    imageButton.setAttribute('role','button'); imageButton.setAttribute('aria-label','Open image');
+    const image=document.createElement('img'); image.dataset.state='closed';
+    image.src=URL.createObjectURL(attachment.files[0]); image.width=32; image.height=32;
+    imageButton.append(image); imageWrapper.append(imageButton); content.append(imageWrapper);
+  }else{
+    const bubble=document.createElement('div'); bubble.dataset.userMessageBubble='';
+    bubble.textContent=composer.value; content.append(bubble);
+  }
+  user.append(content); turn.append(user);
+  const answer=document.createElement('div');
+  answer.dataset.chatgptSearchUnitKey='modern-assistant-unit-'+count;
+  answer.dataset.chatgptSearchMessageIds=JSON.stringify(['modern-assistant-'+count]);
+  answer.dataset.contentSearchUnitKey='modern-assistant-unit-'+count;
+  answer.setAttribute('aria-busy','true');
+  const answerHeading=document.createElement('h4'); answerHeading.dataset.conversationRole='assistant';
+  answerHeading.className='sr-only'; answerHeading.textContent='ChatGPT said:';
+  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';
+  markdown.textContent='Folyamatban lévő részlet'; answer.append(answerHeading,markdown);
+  turn.append(answer); document.querySelector('main').append(turn);
+  composer.value=''; attachment.value='';
+  for(const preview of document.querySelectorAll('form img')){URL.revokeObjectURL(preview.src);preview.remove();}
+  send.setAttribute('aria-label','Stop'); send.dataset.testid='stop-button';
+  setTimeout(()=>{markdown.textContent='Modern képfordítás elkészült.';},60);
+  setTimeout(()=>{
+    answer.setAttribute('aria-busy','false'); send.setAttribute('aria-label','Send message');
+    send.dataset.testid='send-button'; document.body.dataset.finished='true';
+  },220);
+});</script></body></html>

@@ -1,0 +1,2189 @@
+{
+  "baseline": "11cadcddcb0d8e07bf3c5a41034aad9003b1d3fe",
+  "image": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+/l9sAAAAASUVORK5CYII=",
+  "templates": {
+    "classic": [
+      "<!doctype html><html lang=\"hu\"><head><meta charset=\"utf-8\">\n",
+      "<link rel=\"icon\" href=\"data:,\">\n",
+      "<title>GPTTranslator offline staging</title></head><body>\n",
+      "<main id=\"conversation\"></main>\n",
+      "<form id=\"form\"><div data-testid=\"composer\">\n",
+      "<textarea id=\"prompt-textarea\"></textarea>\n",
+      "<input id=\"attachment\" type=\"file\" accept=\"image/*\">\n",
+      "<button data-testid=\"send-button\" type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</div></form>\n",
+      "<script>\n",
+      "const composer = document.querySelector('#prompt-textarea');\n",
+      "const send = document.querySelector('button');\n",
+      "const attachment = document.querySelector('#attachment');\n",
+      "document.body.dataset.submitCount = '0';\n",
+      "attachment.addEventListener('change', () => {\n",
+      "  const preview = document.createElement('img');\n",
+      "  preview.src = URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('[data-testid=\"composer\"]').appendChild(preview);\n",
+      "});\n",
+      "document.querySelector('#form').addEventListener('submit', (event) => {\n",
+      "  event.preventDefault();\n",
+      "  const text = composer.tagName === 'TEXTAREA' ? composer.value : composer.innerText;\n",
+      "  document.body.dataset.submitCount = String(Number(document.body.dataset.submitCount) + 1);\n",
+      "  document.body.dataset.submittedText = text;\n",
+      "  document.body.dataset.fileCount = String(attachment.files.length);\n",
+      "  const user = document.createElement('div');\n",
+      "  user.dataset.messageAuthorRole = 'user'; user.textContent = text || '[kép]';\n",
+      "  document.querySelector('#conversation').appendChild(user);\n",
+      "  if (composer.tagName === 'TEXTAREA') composer.value = ''; else composer.replaceChildren();\n",
+      "  attachment.value = '';\n",
+      "  for (const preview of document.querySelectorAll('form img')) preview.remove();\n",
+      "  send.setAttribute('aria-label', 'Stop'); send.dataset.testid = 'stop-button'; send.textContent = 'Stop';\n",
+      "  const answer = document.createElement('div');\n",
+      "  answer.dataset.messageAuthorRole = 'assistant'; answer.setAttribute('aria-busy', 'true');\n",
+      "  answer.textContent = 'Thinking...';\n",
+      "  document.querySelector('#conversation').appendChild(answer);\n",
+      "  setTimeout(() => {\n",
+      "    answer.textContent = 'Offline fordítás elkészült.';\n",
+      "    answer.setAttribute('aria-busy', 'false');\n",
+      "    send.setAttribute('aria-label', 'Send message'); send.dataset.testid = 'send-button'; send.textContent = 'Send';\n",
+      "  }, 60);\n",
+      "});\n",
+      "</script></body></html>"
+    ],
+    "composer": [
+      "<!doctype html><html><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"></head>\n",
+      "<body><main id=\"conversation\"></main><form data-chatgpt-composer>\n",
+      "<div contenteditable=\"true\" role=\"textbox\" data-composer-markdown></div>\n",
+      "<input type=\"file\" accept=\"image/*\"><button type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</form><script>\n",
+      "const composer=document.querySelector('[role=\"textbox\"]'), send=document.querySelector('button');\n",
+      "const attachment=document.querySelector('input'); let count=0;\n",
+      "document.body.dataset.submitCount='0';\n",
+      "attachment.addEventListener('change',()=>{\n",
+      "  const preview=document.createElement('img'); preview.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('form').append(preview);\n",
+      "});\n",
+      "document.querySelector('form').addEventListener('submit',event=>{\n",
+      "  event.preventDefault(); count++; document.body.dataset.submitCount=String(count);\n",
+      "  document.body.dataset.submitStartedAt=String(performance.now());\n",
+      "  document.body.dataset.submittedText=composer.innerText;\n",
+      "  document.body.dataset.fileCount=String(attachment.files.length);\n",
+      "  const turn=document.createElement('div'); turn.dataset.turnKey='turn-'+count;\n",
+      "  const userUnit=document.createElement('div');\n",
+      "  userUnit.dataset.chatgptSearchUnitKey='user-'+count; userUnit.dataset.chatgptSearchMessageIds='u-'+count;\n",
+      "  const user=document.createElement('div'); user.dataset.userMessageBubble='';\n",
+      "  user.textContent=composer.innerText || ''; userUnit.append(user); turn.append(userUnit);\n",
+      "  const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='assistant-'+count;\n",
+      "  unit.dataset.chatgptSearchMessageIds='a-'+count; unit.dataset.contentSearchUnitKey='assistant-'+count;\n",
+      "  const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant';\n",
+      "  heading.className='sr-only'; heading.textContent='ChatGPT said:';\n",
+      "  const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='a-'+count;\n",
+      "  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';\n",
+      "  markdown.textContent='Folyamatban lévő részlet'; answer.append(markdown);\n",
+      "  unit.append(heading,answer); turn.append(unit); document.querySelector('main').append(turn);\n",
+      "  composer.replaceChildren(); attachment.value='';\n",
+      "  for(const image of document.querySelectorAll('form img')) image.remove();\n",
+      "  send.setAttribute('aria-label','Stop'); send.textContent='Stop';\n",
+      "  setTimeout(()=>{markdown.textContent='Azonos kész fordítás.';},80);\n",
+      "  setTimeout(()=>{send.setAttribute('aria-label','Send message'); send.textContent='Send';\n",
+      "    document.body.dataset.finished='true';\n",
+      "    document.body.dataset.stopFinishedAt=String(performance.now());},600);\n",
+      "});</script></body></html>"
+    ],
+    "heading": [
+      "<!doctype html><html><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"></head>\n",
+      "<body><main id=\"conversation\"></main><form data-chatgpt-composer>\n",
+      "<div contenteditable=\"true\" role=\"textbox\" data-composer-markdown></div>\n",
+      "<input type=\"file\" accept=\"image/*\"><button type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</form><script>\n",
+      "const composer=document.querySelector('[role=\"textbox\"]'), send=document.querySelector('button');\n",
+      "const attachment=document.querySelector('input'); let count=0;\n",
+      "document.body.dataset.submitCount='0';\n",
+      "attachment.addEventListener('change',()=>{\n",
+      "  const preview=document.createElement('img'); preview.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('form').append(preview);\n",
+      "});\n",
+      "const historyUser=document.createElement('div');\n",
+      "  historyUser.dataset.chatgptSearchUnitKey='history-user'; historyUser.dataset.chatgptSearchMessageIds='history-u';\n",
+      "  const historyUserHeading=document.createElement('h4'); historyUserHeading.dataset.conversationRole='user';\n",
+      "  historyUserHeading.className='sr-only'; historyUserHeading.textContent='You said:';\n",
+      "  const historyUserBody=document.createElement('div'); historyUserBody.textContent='Mesterséges előző kérés';\n",
+      "  historyUser.append(historyUserHeading,historyUserBody);\n",
+      "  const historyAssistant=document.createElement('div');\n",
+      "  historyAssistant.dataset.chatgptSearchUnitKey='history-assistant'; historyAssistant.dataset.chatgptSearchMessageIds='history-a';\n",
+      "  const historyAssistantHeading=document.createElement('h4'); historyAssistantHeading.dataset.conversationRole='assistant';\n",
+      "  historyAssistantHeading.className='sr-only'; historyAssistantHeading.textContent='ChatGPT said:';\n",
+      "  const historyAnswer=document.createElement('div'); historyAnswer.dataset.chatgptSelectionMessageId='history-a';\n",
+      "  const historyMarkdown=document.createElement('div'); historyMarkdown.dataset.markdownTextStyle='';\n",
+      "  historyMarkdown.textContent='Korábbi kész válasz.'; historyAnswer.append(historyMarkdown);\n",
+      "  historyAssistant.append(historyAssistantHeading,historyAnswer);\n",
+      "  document.querySelector('main').append(historyUser,historyAssistant);document.querySelector('form').addEventListener('submit',event=>{\n",
+      "  event.preventDefault(); count++; document.body.dataset.submitCount=String(count);\n",
+      "  document.body.dataset.submitStartedAt=String(performance.now());\n",
+      "  document.body.dataset.submittedText=composer.innerText;\n",
+      "  document.body.dataset.fileCount=String(attachment.files.length);\n",
+      "  const turn=document.createElement('div'); turn.dataset.turnKey='turn-'+count;\n",
+      "  const userUnit=document.createElement('div');\n",
+      "  userUnit.dataset.messageId='u-'+count; userUnit.dataset.turnKey='user-'+count;\n",
+      "  const userHeadingWrapper=document.createElement('div');\n",
+      "  const userHeading=document.createElement('h5'); userHeading.dataset.conversationRole='user';\n",
+      "  userHeading.className='sr-only'; userHeading.textContent='You said:';\n",
+      "  userHeadingWrapper.append(userHeading); userUnit.append(userHeadingWrapper);\n",
+      "  const userContent=document.createElement('div');\n",
+      "  const userImage=document.createElement('img'); userImage.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';\n",
+      "  userContent.append(userImage); userUnit.append(userContent); turn.append(userUnit);\n",
+      "  const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='assistant-'+count;\n",
+      "  unit.dataset.chatgptSearchMessageIds='a-'+count; unit.dataset.contentSearchUnitKey='assistant-'+count;\n",
+      "  const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant';\n",
+      "  heading.className='sr-only'; heading.textContent='ChatGPT said:';\n",
+      "  const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='a-'+count;\n",
+      "  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';\n",
+      "  markdown.textContent='Folyamatban lévő részlet'; answer.append(markdown);\n",
+      "  unit.append(heading,answer); turn.append(unit); document.querySelector('main').append(turn);\n",
+      "  composer.replaceChildren(); attachment.value='';\n",
+      "  for(const image of document.querySelectorAll('form img')) image.remove();\n",
+      "  send.setAttribute('aria-label','Stop'); send.textContent='Stop';\n",
+      "  setTimeout(()=>{markdown.textContent='Azonos kész fordítás.';},80);\n",
+      "  setTimeout(()=>{send.setAttribute('aria-label','Send message'); send.textContent='Send';\n",
+      "    document.body.dataset.finished='true';\n",
+      "    document.body.dataset.stopFinishedAt=String(performance.now());},600);\n",
+      "});</script></body></html>"
+    ],
+    "clickable": [
+      "<!doctype html><html><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"></head>\n",
+      "<body><main id=\"conversation\"></main><form data-chatgpt-composer>\n",
+      "<div contenteditable=\"true\" role=\"textbox\" data-composer-markdown></div>\n",
+      "<input type=\"file\" accept=\"image/*\"><button type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</form><script>\n",
+      "const composer=document.querySelector('[role=\"textbox\"]'), send=document.querySelector('button');\n",
+      "const attachment=document.querySelector('input'); let count=0;\n",
+      "document.body.dataset.submitCount='0';\n",
+      "attachment.addEventListener('change',()=>{\n",
+      "  const preview=document.createElement('img'); preview.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('form').append(preview);\n",
+      "});\n",
+      "const historyUser=document.createElement('div');\n",
+      "  historyUser.dataset.chatgptSearchUnitKey='history-user'; historyUser.dataset.chatgptSearchMessageIds='history-u';\n",
+      "  const historyUserHeading=document.createElement('h4'); historyUserHeading.dataset.conversationRole='user';\n",
+      "  historyUserHeading.className='sr-only'; historyUserHeading.textContent='You said:';\n",
+      "  const historyUserBody=document.createElement('div'); historyUserBody.textContent='Mesterséges előző kérés';\n",
+      "  historyUser.append(historyUserHeading,historyUserBody);\n",
+      "  const historyAssistant=document.createElement('div');\n",
+      "  historyAssistant.dataset.chatgptSearchUnitKey='history-assistant'; historyAssistant.dataset.chatgptSearchMessageIds='history-a';\n",
+      "  const historyAssistantHeading=document.createElement('h4'); historyAssistantHeading.dataset.conversationRole='assistant';\n",
+      "  historyAssistantHeading.className='sr-only'; historyAssistantHeading.textContent='ChatGPT said:';\n",
+      "  const historyAnswer=document.createElement('div'); historyAnswer.dataset.chatgptSelectionMessageId='history-a';\n",
+      "  const historyMarkdown=document.createElement('div'); historyMarkdown.dataset.markdownTextStyle='';\n",
+      "  historyMarkdown.textContent='Korábbi kész válasz.'; historyAnswer.append(historyMarkdown);\n",
+      "  historyAssistant.append(historyAssistantHeading,historyAnswer);\n",
+      "  document.querySelector('main').append(historyUser,historyAssistant);document.querySelector('form').addEventListener('submit',event=>{\n",
+      "  event.preventDefault(); count++; document.body.dataset.submitCount=String(count);\n",
+      "  document.body.dataset.submitStartedAt=String(performance.now());\n",
+      "  document.body.dataset.submittedText=composer.innerText;\n",
+      "  document.body.dataset.fileCount=String(attachment.files.length);\n",
+      "  const turn=document.createElement('div'); turn.dataset.turnKey='turn-'+count;\n",
+      "  const userUnit=document.createElement('div');\n",
+      "  userUnit.dataset.messageId='u-'+count; userUnit.dataset.turnKey='user-'+count;\n",
+      "  const userHeadingWrapper=document.createElement('div');\n",
+      "  const userHeading=document.createElement('h5'); userHeading.dataset.conversationRole='user';\n",
+      "  userHeading.className='sr-only'; userHeading.textContent='You said:';\n",
+      "  userHeadingWrapper.append(userHeading); userUnit.append(userHeadingWrapper);\n",
+      "  const userContent=document.createElement('div');\n",
+      "  const userImage=document.createElement('img'); userImage.src='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';\n",
+      "  const imageViewer=document.createElement('button'); imageViewer.type='button'; imageViewer.append(userImage); userContent.append(imageViewer); userUnit.append(userContent); turn.append(userUnit);\n",
+      "  const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='assistant-'+count;\n",
+      "  unit.dataset.chatgptSearchMessageIds='a-'+count; unit.dataset.contentSearchUnitKey='assistant-'+count;\n",
+      "  const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant';\n",
+      "  heading.className='sr-only'; heading.textContent='ChatGPT said:';\n",
+      "  const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='a-'+count;\n",
+      "  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';\n",
+      "  markdown.textContent='Folyamatban lévő részlet'; answer.append(markdown);\n",
+      "  unit.append(heading,answer); turn.append(unit); document.querySelector('main').append(turn);\n",
+      "  composer.replaceChildren(); attachment.value='';\n",
+      "  for(const image of document.querySelectorAll('form img')) image.remove();\n",
+      "  send.setAttribute('aria-label','Stop'); send.textContent='Stop';\n",
+      "  setTimeout(()=>{markdown.textContent='Azonos kész fordítás.';},80);\n",
+      "  setTimeout(()=>{send.setAttribute('aria-label','Send message'); send.textContent='Send';\n",
+      "    document.body.dataset.finished='true';\n",
+      "    document.body.dataset.stopFinishedAt=String(performance.now());},600);\n",
+      "});</script></body></html>"
+    ],
+    "live": [
+      "<!doctype html><html><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style></head>\n",
+      "<body><main id=\"conversation\"></main><form data-chatgpt-composer>\n",
+      "<div contenteditable=\"true\" role=\"textbox\" data-composer-markdown></div>\n",
+      "<input type=\"file\" accept=\"image/*\"><button type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</form><script>\n",
+      "const composer=document.querySelector('[role=\"textbox\"]'), send=document.querySelector('button');\n",
+      "const attachment=document.querySelector('input'); let count=0;\n",
+      "document.body.dataset.submitCount='0';\n",
+      "attachment.addEventListener('change',()=>{\n",
+      "  const preview=document.createElement('img'); preview.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('form').append(preview);\n",
+      "});\n",
+      "const historyUser=document.createElement('div');\n",
+      "  historyUser.dataset.chatgptSearchUnitKey='history-user'; historyUser.dataset.chatgptSearchMessageIds='history-u';\n",
+      "  const historyUserHeading=document.createElement('h4'); \n",
+      "  historyUserHeading.className='sr-only'; historyUserHeading.textContent='You said:';\n",
+      "  const historyUserBody=document.createElement('div'); historyUserBody.dataset.userMessageBubble=''; historyUserBody.textContent='Mesterséges előző kérés';\n",
+      "  historyUser.append(historyUserHeading,historyUserBody);\n",
+      "  const historyAssistant=document.createElement('div');\n",
+      "  historyAssistant.dataset.chatgptSearchUnitKey='history-assistant'; historyAssistant.dataset.chatgptSearchMessageIds='history-a';\n",
+      "  const historyAssistantHeading=document.createElement('h4'); historyAssistantHeading.dataset.conversationRole='assistant';\n",
+      "  historyAssistantHeading.className='sr-only'; historyAssistantHeading.textContent='ChatGPT said:';\n",
+      "  const historyAnswer=document.createElement('div'); historyAnswer.dataset.chatgptSelectionMessageId='history-a';\n",
+      "  const historyMarkdown=document.createElement('div'); historyMarkdown.dataset.markdownTextStyle='';\n",
+      "  historyMarkdown.textContent='Korábbi kész válasz.'; historyAnswer.append(historyMarkdown);\n",
+      "  historyAssistant.append(historyAssistantHeading,historyAnswer);\n",
+      "  document.querySelector('main').append(historyUser,historyAssistant);document.querySelector('form').addEventListener('submit',event=>{\n",
+      "  event.preventDefault(); count++; document.body.dataset.submitCount=String(count);\n",
+      "  document.body.dataset.submitStartedAt=String(performance.now());\n",
+      "  document.body.dataset.submittedText=composer.innerText;\n",
+      "  document.body.dataset.fileCount=String(attachment.files.length);\n",
+      "  const turn=document.createElement('div'); turn.dataset.turnKey='turn-'+count;\n",
+      "  const userUnit=document.createElement('div');\n",
+      "  const userHeading=document.createElement('h4'); userHeading.className='sr-only'; userHeading.textContent='You said:';\n",
+      "  const userContent=document.createElement('div');\n",
+      "  userContent.dataset.chatgptSearchUnitKey='live-user-'+count;\n",
+      "  userContent.dataset.chatgptSearchMessageIds='live-u-'+count;\n",
+      "  const imageWrapper=document.createElement('div');\n",
+      "  const imageViewer=document.createElement('div'); imageViewer.setAttribute('role','button');\n",
+      "  imageViewer.setAttribute('aria-label','Enlarge image');\n",
+      "  const userImage=document.createElement('img'); userImage.setAttribute('data-state','loaded');\n",
+      "  userImage.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  imageViewer.append(userImage); imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n",
+      "  userUnit.append(userHeading,userContent); turn.append(userUnit);\n",
+      "  const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='assistant-'+count;\n",
+      "  unit.dataset.chatgptSearchMessageIds='a-'+count; unit.dataset.contentSearchUnitKey='assistant-'+count;\n",
+      "  const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant';\n",
+      "  heading.className='sr-only'; heading.textContent='ChatGPT said:';\n",
+      "  const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='a-'+count;\n",
+      "  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';\n",
+      "  markdown.textContent='Folyamatban lévő részlet'; answer.append(markdown);\n",
+      "  unit.append(heading,answer); turn.append(unit); document.querySelector('main').append(turn);\n",
+      "  composer.replaceChildren(); attachment.value='';\n",
+      "  for(const image of document.querySelectorAll('form img')) image.remove();\n",
+      "  send.setAttribute('aria-label','Stop'); send.textContent='Stop';\n",
+      "  setTimeout(()=>{markdown.textContent='Azonos kész fordítás.';},80);\n",
+      "  setTimeout(()=>{send.setAttribute('aria-label','Send message'); send.textContent='Send';\n",
+      "    document.body.dataset.finished='true';\n",
+      "    document.body.dataset.stopFinishedAt=String(performance.now());},600);\n",
+      "});</script></body></html>"
+    ],
+    "recovery": [
+      "<!doctype html><html><head><meta charset=\"utf-8\"><link rel=\"icon\" href=\"data:,\"><style>.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}</style></head>\n",
+      "<body><main id=\"conversation\"></main><form data-chatgpt-composer>\n",
+      "<div contenteditable=\"true\" role=\"textbox\" data-composer-markdown></div>\n",
+      "<input type=\"file\" accept=\"image/*\"><button type=\"submit\" aria-label=\"Send message\">Send</button>\n",
+      "</form><script>\n",
+      "const composer=document.querySelector('[role=\"textbox\"]'), send=document.querySelector('button');\n",
+      "const attachment=document.querySelector('input'); let count=0;\n",
+      "document.body.dataset.submitCount='0';\n",
+      "document.body.dataset.attachmentAttempts='0';\n",
+      "const savedImages=[];\n",
+      "attachment.addEventListener('change',()=>{\n",
+      "  document.body.dataset.attachmentAttempts=String(Number(document.body.dataset.attachmentAttempts)+1);\n",
+      "  const reader=new FileReader(); reader.onload=()=>{\n",
+      "    savedImages.push(reader.result); document.body.dataset.savedImages=JSON.stringify(savedImages);\n",
+      "  }; reader.readAsDataURL(attachment.files[0]);\n",
+      "  const preview=document.createElement('img'); preview.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  document.querySelector('form').append(preview);\n",
+      "});\n",
+      "document.querySelector('form').addEventListener('submit',event=>{\n",
+      "  event.preventDefault(); count++; document.body.dataset.submitCount=String(count);\n",
+      "  document.body.dataset.submitStartedAt=String(performance.now());\n",
+      "  document.body.dataset.submittedText=composer.innerText;\n",
+      "  document.body.dataset.fileCount=String(attachment.files.length);\n",
+      "  const turn=document.createElement('div'); turn.dataset.turnKey='turn-'+count;\n",
+      "  const userUnit=document.createElement('div');\n",
+      "  const userHeading=document.createElement('h4'); userHeading.className='sr-only'; userHeading.textContent='You said:';\n",
+      "  const userContent=document.createElement('div');\n",
+      "  userContent.dataset.chatgptSearchUnitKey='live-user-'+count;\n",
+      "  userContent.dataset.chatgptSearchMessageIds='live-u-'+count;\n",
+      "  const imageWrapper=document.createElement('div');\n",
+      "  const imageViewer=document.createElement('div'); imageViewer.setAttribute('role','button');\n",
+      "  imageViewer.setAttribute('aria-label','Enlarge image');\n",
+      "  const userImage=document.createElement('img'); userImage.setAttribute('data-state','loaded');\n",
+      "  userImage.src=URL.createObjectURL(attachment.files[0]);\n",
+      "  imageViewer.append(userImage); imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n",
+      "  userUnit.append(userHeading,userContent); turn.append(userUnit);\n",
+      "  const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='assistant-'+count;\n",
+      "  unit.dataset.chatgptSearchMessageIds='a-'+count; unit.dataset.contentSearchUnitKey='assistant-'+count;\n",
+      "  const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant';\n",
+      "  heading.className='sr-only'; heading.textContent='ChatGPT said:';\n",
+      "  const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='a-'+count;\n",
+      "  const markdown=document.createElement('div'); markdown.dataset.markdownTextStyle='';\n",
+      "  markdown.textContent='Folyamatban lévő részlet'; answer.append(markdown);\n",
+      "  unit.append(heading,answer); turn.append(unit); document.querySelector('main').append(turn);\n",
+      "  composer.replaceChildren(); attachment.value='';\n",
+      "  for(const image of document.querySelectorAll('form img')) image.remove();\n",
+      "  send.setAttribute('aria-label','Stop'); send.textContent='Stop';\n",
+      "  setTimeout(()=>{markdown.textContent='Azonos kész fordítás.';},80);\n",
+      "  setTimeout(()=>{send.setAttribute('aria-label','Send message'); send.textContent='Send';\n",
+      "    document.body.dataset.finished='true';\n",
+      "    document.body.dataset.stopFinishedAt=String(performance.now());},600);\n",
+      "});</script></body></html>"
+    ]
+  },
+  "scenes": [
+    {
+      "group": "old",
+      "name": "contenteditable_multiline_prompt_is_plain_text",
+      "requests": [
+        {
+          "input": {
+            "prompt": "<img src=x onerror=\"window.injected=true\">\n\nMásodik bekezdés: /spawn\n\n\nUtolsó sor",
+            "autoSubmit": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": false
+          },
+          "page": {
+            "submitCount": "0"
+          }
+        }
+      ],
+      "template": "classic",
+      "edits": [
+        {
+          "line": 5,
+          "remove": 1,
+          "insert": [
+            "<div id=\"prompt-textarea\" contenteditable=\"true\" role=\"textbox\"></div>\n"
+          ]
+        }
+      ],
+      "sha256": "83937f858233beeca80d3f25da7d99dc749b8dd1aa04368582354662104eae5c"
+    },
+    {
+      "group": "old",
+      "name": "fixture_network_is_blocked_before_request",
+      "requests": [],
+      "template": "classic",
+      "sha256": "eeee2fa759aad5edda702681ea22c1a9924a74d356fdedf9c0063574a4601991"
+    },
+    {
+      "group": "old",
+      "name": "image_attachment_and_response_without_clipboard_access",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=",
+            "imageMimeType": "image/png",
+            "imageFilename": "offline.png"
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Offline fordítás elkészült.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "classic",
+      "sha256": "eeee2fa759aad5edda702681ea22c1a9924a74d356fdedf9c0063574a4601991"
+    },
+    {
+      "group": "old",
+      "name": "isolated_automation_survives_main_world_name_collision",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Árvíztűrő tükörfúrógép."
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Offline fordítás elkészült.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "0"
+          }
+        }
+      ],
+      "template": "classic",
+      "sha256": "eeee2fa759aad5edda702681ea22c1a9924a74d356fdedf9c0063574a4601991"
+    },
+    {
+      "group": "old",
+      "name": "untrusted_fixture_cannot_run_native_automation",
+      "requests": [],
+      "template": "classic",
+      "sha256": "eeee2fa759aad5edda702681ea22c1a9924a74d356fdedf9c0063574a4601991"
+    },
+    {
+      "group": "modern",
+      "name": "clickable_role_heading_images_accept_second_and_identical_next_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "clickable",
+      "sha256": "a42deb6e62ceb73c6d2825dba994574c5f57977c3911d6a563c8e3625a42bbe8"
+    },
+    {
+      "group": "modern",
+      "name": "clickable_role_heading_images_accept_second_and_identical_next_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 40,
+          "remove": 1,
+          "insert": [
+            "  const imageViewer=document.createElement('div'); imageViewer.setAttribute('role','button'); imageViewer.append(userImage); userContent.append(imageViewer); userUnit.append(userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "019e2cd2be6365358433f7ce2019c3f48b8b2b5ca8cef446ab6fd1e0277510f1"
+    },
+    {
+      "group": "modern",
+      "name": "clickable_role_heading_images_accept_second_and_identical_next_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 40,
+          "remove": 1,
+          "insert": [
+            "  const imageViewer=document.createElement('button'); imageViewer.type='button'; imageViewer.setAttribute('aria-haspopup','dialog'); imageViewer.append(userImage); userContent.append(imageViewer); userUnit.append(userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "913034635f9bc38cc0a31752a3f0296b288afd6931da2fe924f9353f15e128f6"
+    },
+    {
+      "group": "modern",
+      "name": "clickable_role_heading_images_accept_second_and_identical_next_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 40,
+          "remove": 1,
+          "insert": [
+            "  const imageViewer=document.createElement('div'); imageViewer.setAttribute('role','button'); imageViewer.setAttribute('aria-haspopup','dialog'); imageViewer.append(userImage); userContent.append(imageViewer); userUnit.append(userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "0a4a9f36a77fdb9b53c76b9c78ca03be01fdf619dc731dc79cc777a43aa3e709"
+    },
+    {
+      "group": "modern",
+      "name": "hidden_legacy_message_cannot_replace_visible_completed_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Rejtett másolat próbája",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "0"
+          }
+        }
+      ],
+      "template": "composer",
+      "edits": [
+        {
+          "line": 30,
+          "remove": 1,
+          "insert": [
+            "  for(const hiddenKind of ['hidden','aria-hidden','parent-display']) {\n",
+            "              const parent=document.createElement('div');\n",
+            "              const duplicate=document.createElement('article');\n",
+            "              duplicate.dataset.messageAuthorRole='assistant'; duplicate.dataset.messageId=hiddenKind+'-'+count;\n",
+            "              duplicate.textContent='Rejtett részlet'; parent.append(duplicate);\n",
+            "              if(hiddenKind==='parent-display') parent.style.display='none';\n",
+            "              else parent.setAttribute(hiddenKind,hiddenKind==='hidden'?'':'true');\n",
+            "              document.querySelector('main').append(parent);\n",
+            "            }\n",
+            "            const hiddenPart=document.createElement('div'); hiddenPart.dataset.markdownTextStyle='';\n",
+            "            hiddenPart.hidden=true; hiddenPart.textContent='Rejtett belső részlet'; answer.append(hiddenPart);\n",
+            "            composer.replaceChildren(); attachment.value='';\n"
+          ]
+        }
+      ],
+      "sha256": "9bd953cacea2900c0525cfdb871a9b3c8b931ea757134cf608bfcdeeb9965647"
+    },
+    {
+      "group": "modern",
+      "name": "history_loaded_during_preparation_is_not_bound_as_new_request",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Új szintetikus kérés",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "0"
+          }
+        }
+      ],
+      "template": "composer",
+      "edits": [
+        {
+          "line": 12,
+          "remove": 1,
+          "insert": [
+            "const loadHistory=()=>{\n",
+            "          if(document.querySelector('[data-chatgpt-search-unit-key=\"history-user\"]')) return;\n",
+            "          const userUnit=document.createElement('div'); userUnit.dataset.chatgptSearchUnitKey='history-user';\n",
+            "          userUnit.dataset.chatgptSearchMessageIds='history-u';\n",
+            "          const user=document.createElement('div'); user.dataset.userMessageBubble='';\n",
+            "          user.textContent='Mesterséges előző kérés'; userUnit.append(user);\n",
+            "          const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='history-assistant';\n",
+            "          unit.dataset.chatgptSearchMessageIds='history-a';\n",
+            "          const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant'; heading.className='sr-only';\n",
+            "          const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='history-a';\n",
+            "          const body=document.createElement('div'); body.dataset.markdownTextStyle='';\n",
+            "          body.textContent='Mesterséges előző válasz'; answer.append(body); unit.append(heading,answer);\n",
+            "          document.querySelector('main').append(userUnit,unit);\n",
+            "        };\n",
+            "        composer.addEventListener('input',loadHistory); attachment.addEventListener('change',loadHistory);\n",
+            "        document.querySelector('form').addEventListener('submit',event=>{\n"
+          ]
+        }
+      ],
+      "sha256": "54360838998876daf098f9f5d5e8bf954d97af3b51bd9d150b120e1be8fd6b5a"
+    },
+    {
+      "group": "modern",
+      "name": "history_loaded_during_preparation_is_not_bound_as_new_request",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "composer",
+      "edits": [
+        {
+          "line": 12,
+          "remove": 1,
+          "insert": [
+            "const loadHistory=()=>{\n",
+            "          if(document.querySelector('[data-chatgpt-search-unit-key=\"history-user\"]')) return;\n",
+            "          const userUnit=document.createElement('div'); userUnit.dataset.chatgptSearchUnitKey='history-user';\n",
+            "          userUnit.dataset.chatgptSearchMessageIds='history-u';\n",
+            "          const user=document.createElement('div'); user.dataset.userMessageBubble='';\n",
+            "          user.textContent='Mesterséges előző kérés'; userUnit.append(user);\n",
+            "          const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='history-assistant';\n",
+            "          unit.dataset.chatgptSearchMessageIds='history-a';\n",
+            "          const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant'; heading.className='sr-only';\n",
+            "          const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='history-a';\n",
+            "          const body=document.createElement('div'); body.dataset.markdownTextStyle='';\n",
+            "          body.textContent='Mesterséges előző válasz'; answer.append(body); unit.append(heading,answer);\n",
+            "          document.querySelector('main').append(userUnit,unit);\n",
+            "        };\n",
+            "        composer.addEventListener('input',loadHistory); attachment.addEventListener('change',loadHistory);\n",
+            "        document.querySelector('form').addEventListener('submit',event=>{\n"
+          ]
+        }
+      ],
+      "sha256": "54360838998876daf098f9f5d5e8bf954d97af3b51bd9d150b120e1be8fd6b5a"
+    },
+    {
+      "group": "modern",
+      "name": "history_loaded_during_preparation_is_not_bound_as_new_request",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Új szintetikus kérés",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "composer",
+      "edits": [
+        {
+          "line": 12,
+          "remove": 1,
+          "insert": [
+            "const loadHistory=()=>{\n",
+            "          if(document.querySelector('[data-chatgpt-search-unit-key=\"history-user\"]')) return;\n",
+            "          const userUnit=document.createElement('div'); userUnit.dataset.chatgptSearchUnitKey='history-user';\n",
+            "          userUnit.dataset.chatgptSearchMessageIds='history-u';\n",
+            "          const user=document.createElement('div'); user.dataset.userMessageBubble='';\n",
+            "          user.textContent='Mesterséges előző kérés'; userUnit.append(user);\n",
+            "          const unit=document.createElement('div'); unit.dataset.chatgptSearchUnitKey='history-assistant';\n",
+            "          unit.dataset.chatgptSearchMessageIds='history-a';\n",
+            "          const heading=document.createElement('h4'); heading.dataset.conversationRole='assistant'; heading.className='sr-only';\n",
+            "          const answer=document.createElement('div'); answer.dataset.chatgptSelectionMessageId='history-a';\n",
+            "          const body=document.createElement('div'); body.dataset.markdownTextStyle='';\n",
+            "          body.textContent='Mesterséges előző válasz'; answer.append(body); unit.append(heading,answer);\n",
+            "          document.querySelector('main').append(userUnit,unit);\n",
+            "        };\n",
+            "        composer.addEventListener('input',loadHistory); attachment.addEventListener('change',loadHistory);\n",
+            "        document.querySelector('form').addEventListener('submit',event=>{\n"
+          ]
+        }
+      ],
+      "sha256": "54360838998876daf098f9f5d5e8bf954d97af3b51bd9d150b120e1be8fd6b5a"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_image_requests_have_stable_identity_and_second_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "sha256": "730cf1e5672674509df00e0473767fde6e2353d3521a0f30ce2a8ca574d37c62"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 33,
+          "remove": 1,
+          "insert": [
+            "  const userHeading=document.createElement('div'); userHeading.className='sr-only'; userHeading.textContent='You said:';\n"
+          ]
+        }
+      ],
+      "sha256": "8ef1f11a8d588725bba552b5d4a186ad0928bf0931e50e4cd98c68c078dfb452"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 33,
+          "remove": 1,
+          "insert": [
+            "  const userHeading=document.createElement('h4');  userHeading.textContent='You said:';\n"
+          ]
+        }
+      ],
+      "sha256": "dca88f5a1f6e16ec98f82930c03e9a3a51213fcbfa9fd4d0397940594b5f4085"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 33,
+          "remove": 1,
+          "insert": [
+            "  const userHeading=document.createElement('h4'); userHeading.className='sr-only'; userHeading.textContent='User settings: You said:';\n"
+          ]
+        }
+      ],
+      "sha256": "1e9b7e7c563a5c23f1621425682ba73eef3d26aca43489928cba1cea08479cea"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 35,
+          "remove": 2,
+          "insert": [
+            "  \n",
+            "  \n"
+          ]
+        }
+      ],
+      "sha256": "f18811f0aee96351ae40fb50ef2b1f8634d788d88667f6332b5eef390647f89e"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 36,
+          "remove": 1,
+          "insert": [
+            "  userContent.dataset.chatgptSearchMessageIds='';\n"
+          ]
+        }
+      ],
+      "sha256": "3e97b258dfea2f1774021d7c725c3bee4b2b984bc09158b00c5ddc928125e34b"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  userContent.append(userHeading); userUnit.append(userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "139d0e5ed3e664a2a538d47528e38c02c6577ff18e4cb115208793288fe4ef1c"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  userUnit.dataset.messageAuthorRole='assistant'; userUnit.append(userHeading,userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "c05194e61d9c8b4a954f703abd33ba991de5bd84fa78703a669ea592d374cb78"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  const opposite=document.createElement('h4'); opposite.dataset.conversationRole='assistant'; userUnit.append(userHeading,userContent,opposite); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "ddf45c919419a47ae5de27cb0806d786ba8f2b7f3d13eab924291c7662d8b9de"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 33,
+          "remove": 1,
+          "insert": [
+            "  const userHeading=document.createElement('h4'); userHeading.className='sr-only'; userHeading.textContent='You said:'; userHeading.hidden=true;\n"
+          ]
+        }
+      ],
+      "sha256": "f00b2f6a770ed55a34caae4ac6f4015abbd25b9b8c824a47168e87968ca1b633"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 33,
+          "remove": 1,
+          "insert": [
+            "  const userHeading=document.createElement('h4'); userHeading.className='sr-only'; userHeading.textContent='You said:'; userHeading.setAttribute('aria-hidden','true');\n"
+          ]
+        }
+      ],
+      "sha256": "03ce81e69f24ad0bac52a93028f03b17c632039e69d71e7d8c1f3d6097521f0a"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 42,
+          "remove": 1,
+          "insert": [
+            "  userImage.hidden=true; imageViewer.append(userImage); imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n"
+          ]
+        }
+      ],
+      "sha256": "7dbbf63306012828a19c064d6bb510e767d733bf9f089606ab43e00862bb84d4"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  userUnit.style.display='none'; userUnit.append(userHeading,userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "35126115e164ce7a176003c675de4dc1c81738ea0051ec14e66687cbbfcaa01c"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 42,
+          "remove": 1,
+          "insert": [
+            "  imageViewer.append(userImage); imageWrapper.dataset.slot='avatar'; imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n"
+          ]
+        }
+      ],
+      "sha256": "c04c6c9862f8de661810f0a3b965f074c9b1be2c0ed316dc2a6db95c88e258e2"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 42,
+          "remove": 1,
+          "insert": [
+            "  imageViewer.append(userImage); imageWrapper.setAttribute('role','menu'); imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n"
+          ]
+        }
+      ],
+      "sha256": "55c6dfe0b378e34a27a021031aa7942e44f5008fbd169a420bce3690c4497b82"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 42,
+          "remove": 1,
+          "insert": [
+            "  imageViewer.append(userImage); imageWrapper.setAttribute('role','toolbar'); imageWrapper.append(imageViewer); userContent.append(imageWrapper);\n"
+          ]
+        }
+      ],
+      "sha256": "9916bfdfb0369e45b323a91462642f22f7d28068e7d29ff3f43a7da5b2728643"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  const quote=document.createElement('blockquote');quote.append(userHeading); userUnit.append(quote,userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "10ec3601c55f9fc668ef0f9b0394c57f5c86e132fd105d5015727817763b45a3"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  const quote=document.createElement('code');quote.append(userHeading); userUnit.append(quote,userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "6fb3c859de489b329a75117b489d762e33cfb169760f6662613a547c8a8785d5"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_invalid_markers_do_not_bind_new_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  const quote=document.createElement('div');quote.dataset.markdownTextStyle='';quote.append(userHeading); userUnit.append(quote,userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "613efca988d98071d9f2f16fcfc9049bda3f1d920cc8ddbe621c6b58e353eafa"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_user_rejects_redrawn_old_assistant",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 51,
+          "remove": 1,
+          "insert": [
+            "  unit.append(heading,answer); document.querySelector('main').append(turn);\n",
+            "              const previousAssistant=document.querySelector('[data-chatgpt-search-unit-key=\"history-assistant\"]');\n",
+            "              turn.append(previousAssistant);\n"
+          ]
+        }
+      ],
+      "sha256": "3c26b63f5ef004b6660733ae71a4498d71ae2449ff9db68196f756c1733356fb"
+    },
+    {
+      "group": "modern",
+      "name": "live_text_heading_uses_own_identity_under_shared_outer_message_id",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "live",
+      "edits": [
+        {
+          "line": 32,
+          "remove": 1,
+          "insert": [
+            "  turn.dataset.messageId='mixed-user-assistant-'+count;const userUnit=document.createElement('div');\n"
+          ]
+        }
+      ],
+      "sha256": "5b1675ba11366de68a9da77a5d12bcf08b6925cf1e9e01f3d604121b14e79575"
+    },
+    {
+      "group": "modern",
+      "name": "native_cancellation_releases_pending_delivery_in_chromium",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Következő saját kérés",
+            "autoSubmit": false,
+            "copyResponseToClipboard": false,
+            "deliveryCallId": "chromium-next"
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": false
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "clickable",
+      "edits": [
+        {
+          "line": 55,
+          "remove": 1,
+          "insert": [
+            "    document.body.dataset.stopFinishedAt=String(performance.now());},30000);\n"
+          ]
+        }
+      ],
+      "sha256": "98780d06d1499482eb88fe77ffe4aa1f71043217b35b3d114b0c50d30d60b571"
+    },
+    {
+      "group": "modern",
+      "name": "new_assistant_without_new_user_cannot_be_taken_as_current_image_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 32,
+          "remove": 9,
+          "insert": [
+            "  \n"
+          ]
+        }
+      ],
+      "sha256": "c26a6583249930c935630a7331b067ab10ecbe63d2c4b7c5d184196db3351c7c"
+    },
+    {
+      "group": "modern",
+      "name": "new_dom_image_only_request_has_user_identity_and_fresh_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "composer",
+      "sha256": "ae1c4058046fe8a48a4855eae9190bf915b5f9b870d8ee6f3f58e8a2792fc4c5"
+    },
+    {
+      "group": "modern",
+      "name": "new_dom_waits_for_stop_and_recognizes_identical_new_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "Első szintetikus kérés",
+            "copyResponseToClipboard": false,
+            "waitForResponse": true
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "0"
+          }
+        },
+        {
+          "input": {
+            "prompt": "Második szintetikus kérés",
+            "copyResponseToClipboard": false,
+            "waitForResponse": true
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "0"
+          }
+        }
+      ],
+      "template": "composer",
+      "sha256": "ae1c4058046fe8a48a4855eae9190bf915b5f9b870d8ee6f3f58e8a2792fc4c5"
+    },
+    {
+      "group": "modern",
+      "name": "redrawn_old_assistant_after_new_role_heading_user_is_rejected",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 48,
+          "remove": 1,
+          "insert": [
+            "  unit.append(heading,answer); document.querySelector('main').append(turn);\n",
+            "              const previousAssistant=document.querySelector('[data-chatgpt-search-unit-key=\"history-assistant\"]');\n",
+            "              turn.append(previousAssistant);\n"
+          ]
+        }
+      ],
+      "sha256": "acf300bbe31a866e64874715881a511c9f59949b986b46beabfdd159c578d301"
+    },
+    {
+      "group": "modern",
+      "name": "role_heading_hidden_users_and_mixed_outer_wrapper_do_not_change_binding",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 49,
+          "remove": 1,
+          "insert": [
+            "  turn.dataset.messageId='mixed-outer-'+count;\n",
+            "          for(const hiddenKind of ['hidden','aria-hidden','parent-display']) {\n",
+            "            const hiddenWrapper=document.createElement('div'); hiddenWrapper.dataset.messageId=hiddenKind+'-user-'+count;\n",
+            "            const headingWrapper=document.createElement('div');\n",
+            "            const hiddenHeading=document.createElement('h4'); hiddenHeading.dataset.conversationRole='user';\n",
+            "            hiddenHeading.className='sr-only'; headingWrapper.append(hiddenHeading); hiddenWrapper.append(headingWrapper);\n",
+            "            const hiddenImage=document.createElement('img'); hiddenWrapper.append(hiddenImage);\n",
+            "            if(hiddenKind==='parent-display') hiddenWrapper.style.display='none';\n",
+            "            else hiddenWrapper.setAttribute(hiddenKind,hiddenKind==='hidden'?'':'true');\n",
+            "            document.querySelector('main').append(hiddenWrapper);\n",
+            "          }\n",
+            "        composer.replaceChildren(); attachment.value='';\n"
+          ]
+        }
+      ],
+      "sha256": "2ebab37db1a1f4f8ae7af9abd1b35c71dca1c5e08d6507e395e9caf4b93bea7a"
+    },
+    {
+      "group": "modern",
+      "name": "role_heading_history_loaded_during_attachment_is_not_current_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 12,
+          "remove": 1,
+          "insert": [
+            "attachment.addEventListener('change',()=>{\n",
+            "          if(document.querySelector('[data-chatgpt-search-unit-key=\"history-user\"]')) return;\n",
+            "          const historyUser=document.createElement('div');\n"
+          ]
+        },
+        {
+          "line": 26,
+          "remove": 1,
+          "insert": [
+            "  document.querySelector('main').append(historyUser,historyAssistant);\n",
+            "        });document.querySelector('form').addEventListener('submit',event=>{\n"
+          ]
+        }
+      ],
+      "sha256": "d7ba71da1e6dc923fcaa7def82b08e7ddc21ead2e04ac02adb5dd5bb2751f320"
+    },
+    {
+      "group": "modern",
+      "name": "role_heading_image_request_without_bubble_has_fresh_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "sha256": "81bc38c554f88c3269ae034159cbbcd47fb7b5dacfd84e76ebb2ae8693fdfeef"
+    },
+    {
+      "group": "modern",
+      "name": "role_heading_image_requests_accept_identical_successive_answers",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        },
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 3000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "2",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "sha256": "81bc38c554f88c3269ae034159cbbcd47fb7b5dacfd84e76ebb2ae8693fdfeef"
+    },
+    {
+      "group": "modern",
+      "name": "user_role_avatar_menu_and_toolbar_images_do_not_bind_another_response",
+      "requests": [
+        {
+          "input": {
+            "prompt": "",
+            "imageDataUrl": "$image",
+            "imageMimeType": "image/png",
+            "imageFilename": "szintetikus.png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 1000
+          },
+          "error": "A ChatGPT válasza nem érkezett meg időben.",
+          "page": {
+            "submitCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "heading",
+      "edits": [
+        {
+          "line": 40,
+          "remove": 1,
+          "insert": [
+            "  for(const controlKind of ['avatar','menu','toolbar']) {\n",
+            "          const control=document.createElement('div');\n",
+            "          if(controlKind==='avatar') control.dataset.slot='avatar';\n",
+            "          else control.setAttribute('role',controlKind);\n",
+            "          const button=document.createElement('button'); button.type='button';\n",
+            "          const image=userImage.cloneNode(); button.append(image); control.append(button); userContent.append(control);\n",
+            "        } userUnit.append(userContent); turn.append(userUnit);\n"
+          ]
+        }
+      ],
+      "sha256": "907eea436d4a69b580dfd5361a1982f148a8b51283d8dcda8e8feae47a5b77cf"
+    },
+    {
+      "group": "recovery",
+      "name": "disappearing_draft_without_chat_message_restarts_from_original_image",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 5000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "attachmentAttempts": "2",
+            "savedImages": "[\"$image\",\"$image\"]",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "recovery",
+      "edits": [
+        {
+          "line": 19,
+          "remove": 1,
+          "insert": [
+            "  event.preventDefault();\n",
+            "  if(Number(document.body.dataset.attachmentAttempts)===1){\n",
+            "    composer.replaceChildren(); attachment.value='';\n",
+            "    for(const preview of document.querySelectorAll('form img')) preview.remove();\n",
+            "    return;\n",
+            "  }\n",
+            "  count++; document.body.dataset.submitCount=String(count);\n"
+          ]
+        }
+      ],
+      "sha256": "978af1d471944a8918b07e029e6d418b2903e02b0fe0380dc1352c5847f7a803"
+    },
+    {
+      "group": "recovery",
+      "name": "late_chat_message_inside_confirmation_window_does_not_duplicate",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 5000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "attachmentAttempts": "1",
+            "fileCount": "1",
+            "savedImages": "[\"$image\"]"
+          }
+        }
+      ],
+      "template": "recovery",
+      "edits": [
+        {
+          "line": 43,
+          "remove": 1,
+          "insert": [
+            "  unit.append(heading,answer); turn.append(unit); setTimeout(()=>document.querySelector('main').append(turn),120);\n"
+          ]
+        }
+      ],
+      "sha256": "8cadf81e82b49a2186b3043ed17efa6eb24c52f1564fab6e5f9e7f6ebc9cbd88"
+    },
+    {
+      "group": "recovery",
+      "name": "persistent_upload_failure_stops_after_three_attempts",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true
+          },
+          "error": "A kép feldolgozását a ChatGPT nem igazolta vissza időben. Ellenőrizd a csatolmányt az oldalon.",
+          "page": {
+            "submitCount": "0",
+            "attachmentAttempts": "3",
+            "savedImages": "[\"$image\",\"$image\",\"$image\"]"
+          }
+        }
+      ],
+      "template": "recovery",
+      "edits": [
+        {
+          "line": 15,
+          "remove": 0,
+          "insert": [
+            "  return;\n"
+          ]
+        }
+      ],
+      "sha256": "9b1227d4393589d47f4c1541c14c65aeb9b1b223cc0de65ceec7660b5c649db1"
+    },
+    {
+      "group": "recovery",
+      "name": "stuck_preview_is_removed_before_same_image_is_attached_again",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 5000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "attachmentAttempts": "2",
+            "savedImages": "[\"$image\",\"$image\"]",
+            "removedCount": "1",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "recovery",
+      "edits": [
+        {
+          "line": 16,
+          "remove": 1,
+          "insert": [
+            "  const holder=document.createElement('div');\n",
+            "  const remove=document.createElement('button'); remove.type='button';\n",
+            "  remove.setAttribute('aria-label','Remove image'); remove.textContent='Remove image';\n",
+            "  remove.addEventListener('click',()=>{\n",
+            "    holder.remove(); attachment.value='';\n",
+            "    document.body.dataset.removedCount=String(Number(document.body.dataset.removedCount||0)+1);\n",
+            "  });\n",
+            "  holder.append(preview,remove); document.querySelector('form').append(holder);\n"
+          ]
+        },
+        {
+          "line": 19,
+          "remove": 1,
+          "insert": [
+            "  event.preventDefault(); if(Number(document.body.dataset.attachmentAttempts)===1) return; count++; document.body.dataset.submitCount=String(count);\n"
+          ]
+        }
+      ],
+      "sha256": "3109cc2bf791f0da92fcd69d892ebf9d69de7ffecbcf46b6ab94ea4c6ae60626"
+    },
+    {
+      "group": "recovery",
+      "name": "unacknowledged_upload_restarts_with_original_image",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 5000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "attachmentAttempts": "2",
+            "savedImages": "[\"$image\",\"$image\"]",
+            "fileCount": "1"
+          }
+        }
+      ],
+      "template": "recovery",
+      "edits": [
+        {
+          "line": 15,
+          "remove": 0,
+          "insert": [
+            "  if(Number(document.body.dataset.attachmentAttempts)===1) return;\n"
+          ]
+        }
+      ],
+      "sha256": "f12dd62f7892c559e8cc4554da7be30d318846c1371356140807b4d4991d3f7f"
+    },
+    {
+      "group": "recovery",
+      "name": "visible_image_waits_for_slow_answer_without_restart",
+      "requests": [
+        {
+          "input": {
+            "imageDataUrl": "$image",
+            "imageFilename": "mentett-kivagas.png",
+            "imageMimeType": "image/png",
+            "waitForResponse": true,
+            "copyResponseToClipboard": false,
+            "responseTimeoutMs": 5000
+          },
+          "response": {
+            "ok": true,
+            "assistantResponseText": "Azonos kész fordítás.",
+            "assistantResponseCopied": false,
+            "assistantResponseComplete": true
+          },
+          "page": {
+            "submitCount": "1",
+            "attachmentAttempts": "1",
+            "fileCount": "1",
+            "savedImages": "[\"$image\"]"
+          }
+        }
+      ],
+      "template": "recovery",
+      "sha256": "77007057c81d085f89a90e270dd0f3c4eda59ecf7794cb269b65acbee1cfe3b7"
+    }
+  ]
+}

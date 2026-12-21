@@ -32,7 +32,7 @@ A saját profil neve `ColorsASD GPTTranslator - auto ` kezdetű, utána a normal
 | Indítás módja | NVIDIA-profilkezelés |
 | --- | --- |
 | Kész EXE normál indítása | Ellenőrzés, szükség esetén saját profil létrehozása vagy kikapcsoláskor eltávolítása |
-| Forrásból indított `main.py` | Nem módosít driverprofilt |
+| Forrásból indított `cargo run --locked --bin GPTTranslator` | Nem módosít driverprofilt |
 | `--staging` | Nem módosít driverprofilt |
 | Offline `--self-test-report` | Nem módosít driverprofilt |
 

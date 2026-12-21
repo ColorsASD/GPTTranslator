@@ -1,0 +1,659 @@
+{
+  "checkedAt": "2026-12-21T18:35:00Z",
+  "appName": "GPTTranslator",
+  "appVersion": "6.2",
+  "releaseTag": "v6.2",
+  "scope": "Windows x64, végleges kiadási EXE, elkülönített tesztprofilok",
+  "reference": {
+    "commit": "11cadcddcb0d8e07bf3c5a41034aad9003b1d3fe",
+    "releaseTag": "v6.1",
+    "bytes": 381681788,
+    "sha256": "543ca83e8333e2968d3c5cbec14860c3fed3037dd89801919ba41f72e7a5636a",
+    "unmodifiedAutomation": true
+  },
+  "rustTests": {
+    "passed": 91,
+    "failed": 0,
+    "standard": 83,
+    "explicit": [
+      "ocr::tests::benchmark",
+      "ocr::models::tests::download_and_reopen",
+      "native_window",
+      "native_profile",
+      "native_restart",
+      "packaged_window",
+      "packaged_restart",
+      "nvidia::tests::read_only_native_driver"
+    ]
+  },
+  "javascriptTests": {
+    "passed": 69,
+    "failed": 0
+  },
+  "executable": {
+    "assetName": "GPTTranslator-v6.2.exe",
+    "bytes": 148077056,
+    "sha256": "e0ccfeb5a6312f82a7c2c8936bae3b9f0a9ddfddc0aa583384091dc00bb69506",
+    "authenticodeStatus": "NotSigned"
+  },
+  "buildChecks": {
+    "rust": "rustc 1.100.1 (20ddd0171 2026-11-25)",
+    "qt": "6.11.2",
+    "windowsVersion": "6.2",
+    "checkedSourceFiles": 119,
+    "checkedRuntimeFiles": 66,
+    "runtimeArchiveSha256": "2799029b8cdc07f4c5e530ea6400cde615128c20ce7add6d555d9983d813665f",
+    "iconImages": 10,
+    "iconSha256": "cdd0337eb30189b1c0eabd6aa5aef39544be380f54d4ee1c5406b44a29779c2e",
+    "pythonRuntime": false,
+    "projectPathRemapped": true,
+    "testSourceFromGitIndex": true
+  },
+  "sourceSha256": {
+    ".cargo/config.toml": "A7E1C319FA15FFBC091291E32EFED4E573683CB759D13B5A5C848195E982425B",
+    "Cargo.toml": "BBABF24FAE9069EEC769EC7DB323F29458C01B16691839330188CDB9E1BB48BE",
+    "Cargo.lock": "8B273181272486176EADD58F54125B345C1A5B25299FF6C87E86F687D8B3071A",
+    "build.rs": "44D6E6E9259C517A99279FFDD2D53A26B783FEFEC217ABF0390EFC417D9ED84E",
+    "build.ps1": "1A5877BB00BBF2CC61260FF094A702A697DD30287AFD4CEB7A1B03AD16FBA552",
+    "src/app.rs": "4F0DA2AE72ECC8658EB85581F0810BD2309933B5A88072D6A6A05514FB96D14F",
+    "src/bin/read-diagnostics.rs": "B74E246A6734657A0D67EAA9D91C842DDFF3C3FBC29AD806CF90EEAF431FB1C8",
+    "src/config.rs": "345D7E4FE11CFAE6A095EE2C588FD0CAB204079AA728EF196CBDAE354548CBAB",
+    "src/delivery.rs": "9A5BA3791DDF8942193A6B1570EB51F19FAC98BE581981F298D2C724019BC882",
+    "src/fields.rs": "40C549867A81292D2FE56410FE6B69F08D837F48E1E8EB9DF2C2E260E2C7EA4E",
+    "src/input.rs": "F0A81C5BFCB8961A4E08B9DC84F61AA560AEE079342DBEAD7EBD30D76ADDE389",
+    "src/log.rs": "8205AB9E7D3F9DB478D868C425F3B3A95A2992184F6965FE17B968D935AB6E1D",
+    "src/main.rs": "81ACC7BBE6E796A75168AF44E41B8BEC311036533FFD4455B1F90BAE252BD5A6",
+    "src/nvidia/mod.rs": "F17EA4EE105F595F0E17FE1A4ABEEE64018464732A4E81BF4C8AF38339800F31",
+    "src/nvidia/nvapi.rs": "04A7C17AD8D3DBF070964938EB9CE90EB85DCDE7501CCDC829BFDA6F23C688BC",
+    "src/nvidia/tests.rs": "47BB8FBF8147897B8CC62F1E53745E2870A326A9799D75FEDEE62B07AD60D175",
+    "src/ocr/accents.rs": "2D7C301BC1D27F7A1A813A2B565A9D4BBAE35ADAFDF45EED74DD4C59812E8212",
+    "src/ocr/filters.rs": "B00FC3B42EE5753ACFDB92EFAD0776ECFEBC64EF7A7F2F9ED6D052BF96AEA632",
+    "src/ocr/mod.rs": "F62E8A7B74531B8445F5C054BC287F80ED4D16B5EC86A8CDA9F7B65E7D468199",
+    "src/ocr/models.rs": "D7FAB18D02A38DE7932BB4BD24D3120D246B52D4993CB546581ECEB9D3A87E99",
+    "src/ocr/ranking.rs": "77D2C45B1D3ECDD125161E9FFC0C42D44AF4CE8399C54D5C6B3AE78622CB45BC",
+    "src/ocr/rapid.rs": "BD419707DAFBB335696A17FDCA788A5E5186D26E648AAE01903803E122B1E9DF",
+    "src/ocr/windows_ocr.rs": "955EDFB32A82195D084D8F22A0C4F7D941282DA9C98C647E4D9971CF771A0960",
+    "src/runtime.rs": "D8E754970F249455B23B43E1E4EB425ACFDEB29B20E2CB971AFA50AFB0152F34",
+    "src/runtime/package.rs": "C3913D9C2DD4C49E4F6DE08CCB9348DD91F7F142C053DFA71332EB04C5B15916",
+    "src/self_test.rs": "C6EB29210C6CF5AD65F14F7EEFB8E225946CFF88BC753D69EA5783409119937C",
+    "src/self_test/desktop.rs": "9234F1F6878B17DAFAA51A54455878E415ECEACD5189E069E62F6C7EB9BAF860",
+    "src/self_test/previews.rs": "07ADFA2AE9DA9C3690E00D93455F306173002E0B191EFB778F92EBD65FE2B7A8",
+    "src/self_test/web.rs": "BFB539FAD52C8A7DD772AD1915F24780E81131D7857DF8D79D9D942057D6EA02",
+    "src/ui.rs": "E8188FCCAA40CA0322BB21FC192EA5FF048E17D25EB284B28B4BBC6412D92118",
+    "native/app.rc": "8A69735792DF90DC1EA49446BFC837BAA5BE33446E745E1B4AB880AC37CC6B9D",
+    "native/Drawer.ui": "7E3B8D79D3063AA3BC9A1235BF096EAC66ACB2208469F150C7B08648E827356E",
+    "native/Main.ui": "3DB3E164D4BEB0AD14E3D0C92470F2815A8A3B135C82369413BA205D9ADE9B55",
+    "native/painting.h": "3D3E364387CE23C79603594F7130F3A62A6E327EFD96101ED1ACD73F91FAE6C0",
+    "native/qt.cpp": "1EBF52B027720DC2F20682AAF2BDD9EDE07B16C9DB20F0A99156AD6EF637A1FB",
+    "native/Quick.ui": "D9BEFBF7CB76018DB6C759E30E748BCEB64B03AE527F09456671098ABA1B7A1A",
+    "assets/activity.png": "DEA846C0988918D06D8CF22DEACC1176C7D4A662197443D8B4BA9C196EDA8880",
+    "assets/chatgpt.png": "C107749E42ABB63100B9B59D095A0BB6A83C2A6E701A50F1FD4DB4D79EE9100D",
+    "assets/check.png": "7CD3A5E68D58F8251DE17E6EE9657CA0E3762FAF0D9D97E4B578C6BFC5F4E40B",
+    "assets/close.png": "9353B575E9578950B1F21514C83905C4958F5091A1E3C5FB5DC83C8E704CA7C9",
+    "assets/defaults.json": "CB16C4D66995D743442F470AAD5B078A5D2E9D04D4194511B6CB4DED365405BB",
+    "assets/document.png": "BC8A3C92C03EC97B687613A7D58FA54AD950B08D92E5614A7ABE072AC93487C2",
+    "assets/download.png": "BA48F7D9FF44FC6D6F7CF1A100A76905D63D6BE1207E660BBBAA2C4EFDF076A7",
+    "assets/gamepad.png": "52283D08F487203558C494BAC2F979852263DE56B624E868374CFADACDD71636",
+    "assets/keyboard.png": "F5BBC6772DC63C5B9ED624B068B95C8343C2D6E2C0E6A87F42E4B93CD9CE077F",
+    "assets/keys.json": "03D2069DFB4355CB3494F7492C93F356F652A6DB885B29C5E22A96EAD50C6C75",
+    "assets/legacy-prompts.json": "B30C484BC15FAA3E73FB921B3D07D3A7D3336C5022FB5E7B6E20AF1E58691719",
+    "assets/microphone.png": "73C59DCBEBEA8CA1ACF7F95227D642D9DF89B255A60E621C9994DA5894E11E11",
+    "assets/monitor.png": "C9EC865299D6D53F22FC6AE7E1F33D6816DD6DFA21AD8FAF4B7BB7176D45F056",
+    "assets/reset.png": "AD0A73097E0D7B40C6D4C002ACECEF47F8620C1CCDC7318330274C2A9F3AD771",
+    "assets/send.png": "D9BC9FADF51991B3478E476EA67FA805BA9B978232400B7972E55E27737B4F98",
+    "assets/settings.png": "F0A06CAC13DB72647347BD4711B7D65EEB5055E728EDFF57947DDC31603770E2",
+    "assets/style.qss": "B79BCF9806B0B3B2F5A306D1AD66BB3899BD213CACDA66303928E2287439DC15",
+    "assets/ui.qrc": "17CB6E38BFA52EC8F0617E76DD2013F790DC2C396229FCAA645A464B85CA0339",
+    "gpttranslator/automation.js": "25C28C8C949EF2BDEF2786C09392B2BD76B3C081EF693D3A5764C0226FE0ED8C",
+    "gpttranslator/assets/check.svg": "C617FD2BA3C73F4CB1B8C96EF940AF44EDAF6A46E67ABA55C730C58F3A74195A",
+    "gpttranslator/assets/icon-1024.png": "09FAB1108CA8A6D7FEE54AF34AAB8A78B8E9ED6AD6828AA4AA423A449CEA08F0",
+    "gpttranslator/assets/icon-128.png": "24CC11C47305B46E7D99EDDBFD3006B1F3BB4FD310D2444D153D6F43629E7355",
+    "gpttranslator/assets/icon-16.png": "45A16BD9709B13C514922B36C4BB7D7FF085FE27AFBBFB4B25A8A79C166F74C8",
+    "gpttranslator/assets/icon-20.png": "649D5D14D6BC4C17EEC5530EAD643CF816656C0B0B19F63EA925DE2478935902",
+    "gpttranslator/assets/icon-24.png": "F87BA1B81FCE98C6D97F6C50FE501A378EE6739ED0E461C349456757F587A07D",
+    "gpttranslator/assets/icon-256.png": "434934A608131BC854F9FEA729AD381DFC71A6E278592D3113902C69C93EFD65",
+    "gpttranslator/assets/icon-32.png": "7EEFB3AEC6E7B054B42BF5EB72E2018AD8212408838E49C1A704C76CA4CFD48F",
+    "gpttranslator/assets/icon-40.png": "42D72ED349B8601492169BCA8761354D655AAE253B9858197805B30CB61F44E6",
+    "gpttranslator/assets/icon-48.png": "919FAC523DD73AAB024557DA165FB305B136618B9672B798009285E8A2FC9036",
+    "gpttranslator/assets/icon-512.png": "7250C7FDC179E0E76FD63AAB759AAF2C188F2A15372A529324C5F89C9EBC4621",
+    "gpttranslator/assets/icon-64.png": "87E94D6BE3E9C932B2D283784804093D326F35ADC17A3626031512CAA283EA02",
+    "gpttranslator/assets/icon-96.png": "05C9C0EF0B12ABA1E684A25415549C2A0118BFF37CD6CAD612ACEC307495BB08",
+    "gpttranslator/assets/icon-prompt.txt": "4DB3227A18D640DC5F0391747748F3196939FC0EE07870DB9E0611D122B9877B",
+    "gpttranslator/assets/icon.ico": "CDD0337EB30189B1C0EABD6AA5AEF39544BE380F54D4EE1C5406B44A29779C2E",
+    "tests/fixtures/fixture.html": "E15237BE015CE0883BBB268543C2CDB8A1A0CA34784654B4DCEE782939E4B6D3",
+    "tests/fixtures/hover.html": "44E51720C298381EC1506B34914CAEE62D1CB6603618513E2FAEDE66BE965842",
+    "tests/fixtures/modern_image_fixture.html": "FFBF398820CBC9A4EF0A91345661A2148EA0D13116CA9E178BB13757798098E3",
+    "tests/fixtures/ocr-additional.json": "A15F944482FB7E29A5C9DD8D5CE56D94B70F2DF576FAD20DAD12666DB31C1253",
+    "tests/fixtures/ocr.json": "6FE6E1C6BC4B26C30543C7AD8CFF55E46A32E2F9AC2930B871EF1004A8AF572A",
+    "tests/fixtures/ocr/chest.png": "E9CA85E336B6ADE03253AE3F207AA53BAC640EA4F29970CAE15898102E224A16",
+    "tests/fixtures/ocr/command.png": "2132698B59E90966EFEC38C012AC847B51ECB41926BEA998C7AE6B7ABD923ABB",
+    "tests/fixtures/ocr/commands.png": "5DD2F33410798C6360749787BAA18020A52BFFC616F0DF02CAE2BF7D9444703F",
+    "tests/fixtures/ocr/coords.png": "E6951A6860CE0EEDC9AF70D197EDED2C70297278508C26A1AD6889697D57EEBB",
+    "tests/fixtures/ocr/en_gamer.png": "75218449399AB15F17FB8B7211867A349E0E8E9C1B28984D39860117CB8413DB",
+    "tests/fixtures/ocr/en_healer.png": "FA6F7D85F883AE58134AC1E89C10E8B3FF1A80F8AFED378696687FAE1DC1DC90",
+    "tests/fixtures/ocr/en_hello.png": "18A74BB31145525654B3EF09100375189916481C21C611A6DEA77577F8E569E6",
+    "tests/fixtures/ocr/en_round.png": "4457A5DE98C749D9F566083FC44F43D343CA8AD00F415193A31AF507B31B91AE",
+    "tests/fixtures/ocr/en_shield.png": "D7A5FE7A14938BCCF43367E6D4924B4B7620631385064CCB97DD00511BBD847A",
+    "tests/fixtures/ocr/food.png": "A26A21E2379E3895C7F48B93101BE3CE818C1C1E6AC94448C573B65BBE37A6AE",
+    "tests/fixtures/ocr/guild.png": "D80C9DE0D93154C51968644AC81DDCCEC764A0B9A95FB2973277EBA59BC36EB6",
+    "tests/fixtures/ocr/healing.png": "C0E49647DE3E52AA760B817AFABD5CB768E3D6233556E333B7975B848258A3FD",
+    "tests/fixtures/ocr/holdout_checkpoint.png": "14F50D129361CC190FC03201F9815BBA4F7D72DEF02E01A784537456FE0BA9A8",
+    "tests/fixtures/ocr/holdout_commands.png": "4B5A73380D30F73FC3C57D25F0A4B7E00F5E98B6CC5B71FDAB69A9F37E6F4276",
+    "tests/fixtures/ocr/holdout_flag.png": "271C3E6820DFE324D5E9E411F077A891E7E2514E1D9786E671D959B4B1E38BEC",
+    "tests/fixtures/ocr/holdout_names.png": "2143E703566CF92C99AB8A30F39F4EC588C72D6063A9B5E972E3C59EE8659A89",
+    "tests/fixtures/ocr/holdout_reload.png": "C8F7A547084B94866B8A1EA4A8269FFF1C187951BFA18446977B06D6C3B4F53E",
+    "tests/fixtures/ocr/holdout_score.png": "59118A455FC1919631100D3FD443E273EC90BE7AC29327870F2600621D87461A",
+    "tests/fixtures/ocr/hu_accents.png": "0F37B07CC93EF1E8BAC031B071B2A23AD1D7A1819C60B7CB81FCBFEED8549134",
+    "tests/fixtures/ocr/hu_ammo.png": "B6E09EE0388FAA0F2D876494107276E54DF69F3D3C0247AA6FF1D2A3C00091A8",
+    "tests/fixtures/ocr/hu_diagnostic.png": "5E86D9EBFE942C9F7E0AD6BC0FB1DD87B59AFF62A832B39FA811CFDF338762A2",
+    "tests/fixtures/ocr/hu_meeting.png": "A499930233CDEA59B9D31E3435DC32780CC3EC9A09482A8D8DA14761DD8B0F30",
+    "tests/fixtures/ocr/hu_party.png": "2AF9787F6AA92D9D67F760B33F6681743182ECFE2F5CEF675EC367505040C8EC",
+    "tests/fixtures/ocr/hu_quest.png": "D87E91BCA36C8EC7075A31A3FD2F52EE888285865E7A5B99D5C7617EFD2983EC",
+    "tests/fixtures/ocr/hu_round.png": "187CC8B1BB17EA6B958CBF950DA123F03E6F36146C6DD7BBF77EDB2B800A9533",
+    "tests/fixtures/ocr/info.png": "629D21F39C59B73083E763098AA8B7592FB2902D3F0031DE51B32D1E5C116D72",
+    "tests/fixtures/ocr/market.png": "1FCCBD6B91F4CF30044265ED9A0FAFE239DA164BE48091002C14989EC6BE4389",
+    "tests/fixtures/ocr/party.png": "FA6988EFC71134152D74DCBAF1142868FB41D042D8A014962925D3A2B8BE6C05",
+    "tests/fixtures/ocr/pvp.png": "C166F40371985E1421E39DDFEE62A4FFD366108AE2215927BA88173F9C57A09F",
+    "tests/fixtures/ocr/shield.png": "C1754458182916DEBD73D7B33F554220A9ACDC65EF06F31BA190B7B9A3E6A824",
+    "tests/fixtures/ocr/spawn.png": "25747EB6989B924A71EC75D98CBC6D095885EB827108BA753B99F220B28C2762",
+    "tests/fixtures/ocr/timer.png": "E4EAD99A1757A245A9C7144BF4A9841D421F5C47FCD97C7AC93DBC8418472A73",
+    "tests/fixtures/ocr/vowels.png": "D7EF8A4D78DC577593DF291631D2EE5A856ED7DEF0E3656E199CBDA02558F3E7",
+    "tests/fixtures/ocr/wait.png": "858A2997E6D274CF2B81ADFEB6518A290532612E5300EA191CCFFF0CD01C5AFC",
+    "tests/fixtures/preview.html": "2CC14BBCCAA5890BB52E695FF6D923ACED1CB385D889521DF4502BB5DB7D673D",
+    "tests/fixtures/quick-chat-layouts.json": "17B70ADF930BF4E9E8B246F6D68748FABF062EF710968854A9504131266155F1",
+    "tests/fixtures/README.md": "757C19AA5BC6A8DD861E1343CBFBF85BBB55B994A1B1F04CA1AC38608B5879FD",
+    "tests/fixtures/voice.html": "C35A2032B9E5F0F9CD80F21BC3610618DDBE4ED7F42823C46DB87341E2268337",
+    "tests/fixtures/web.json": "47970094A21D4253C6F60B266697A47B2446B491FE2992E494246EAE01C95591",
+    "tools/build-qt.ps1": "51B639FCA96921C9D287D80CA634238EA4454FBB043F7C9DBD9FD66A5A11F8AE",
+    "tools/prepare-runtime.ps1": "0000D0936B3A718E32A71DA6BDAB3E03EC0AAA9C663F4FF94FC4F38076938E94",
+    "tools/verify-build.ps1": "9796A82A15CBB79EB0DA9239B3D8F61C4A6D33F41446F53E559A92A050A7060A",
+    "tools/collect-notices.ps1": "F9446A1A7D7AA253E3D0A12E1F99B3D5897019E3F75137F93681871CEF5569FD",
+    "tools/enter-dev.ps1": "81FC42611CCAB9A9B3BFBE662FB88E34E5027ED48C5967F716D45370E65009CA"
+  },
+  "frozenSelfTest": {
+    "startedAt": "2026-12-21T18:30:31+00:00",
+    "finishedAt": "2026-12-21T18:33:57+00:00",
+    "frozen": true,
+    "passed": true,
+    "platform": "offscreen",
+    "checksPassed": 57,
+    "checks": {
+      "chatgpt_header_returns_to_browser": true,
+      "clean_window_shutdown": true,
+      "clickable_image_response_binding": true,
+      "clipboard_requires_screen_clip_hotkey": true,
+      "desktop_pointer_hover_after_drawer_and_background": true,
+      "double_acute_marks_distinguished_from_umlaut": true,
+      "foreign_page_and_network_interception": true,
+      "game_mode_hidden_refresh_and_suspend": true,
+      "hidden_audio_keeps_lifecycle_active_until_stopped": true,
+      "hidden_window_translation_overlay": true,
+      "hotkey_editor_keypress": true,
+      "hotkey_editor_mouse_buttons": true,
+      "hotkey_fallback_keypad_modifiers_and_repeat": true,
+      "hotkey_quick_chat_and_snipping_failure": true,
+      "isolated_profile_and_clipboard": true,
+      "late_response_done_deadlines_and_new_request": true,
+      "main_world_isolation_and_plain_text": true,
+      "manual_prompt": true,
+      "media_camera": true,
+      "media_close": true,
+      "media_combined": true,
+      "media_default": true,
+      "media_deny": true,
+      "media_escape": true,
+      "media_foreign": true,
+      "media_grant": true,
+      "media_navigate": true,
+      "migration_real_qlockfile_settings_models_browser_without_merge": true,
+      "modern_image_then_text_current_response_storage": true,
+      "native_cancellation_releases_chromium": true,
+      "native_rapidocr_and_windows_inference": true,
+      "no_network_requests_or_native_hotkeys": true,
+      "ocr_worker_and_text_submission": true,
+      "offscreen_qt_clipboard_size_limit_image_and_text": true,
+      "origin_rechecked_inside_loaded_document": true,
+      "overlay_position_plain_unicode_opacity_loading_and_expiry": true,
+      "page_failure_releases_manual_action_and_allows_reload": true,
+      "png_attachment_native_pipeline": true,
+      "qt_chromium_flags_applied": true,
+      "qt_warning_metadata_only": true,
+      "quick_chat_geometry_matches_reference": true,
+      "quick_chat_layouts_and_busy_keys": true,
+      "quick_chat_window": true,
+      "repeated_quick_chat_response_storage_overlay_hide_show": true,
+      "role_heading_image_response_binding": true,
+      "same_image_retry_limit_and_single_submission": true,
+      "secondary_activation_through_local_socket": true,
+      "settings_all_controls_and_scrolling": true,
+      "settings_save_reset_geometry_and_disabled_monitoring": true,
+      "tray_close_double_click_and_menu": true,
+      "tray_exit_without_restart": true,
+      "typing_cache_without_copy": true,
+      "typing_cached_reply_then_deferred_snipping_and_escape": true,
+      "typing_focus_change_and_obsolete_request": true,
+      "unmarked_user_heading_image_response_binding": true,
+      "webengine_reference_requests_and_expected_errors": true,
+      "window_and_webengine_start": true
+    },
+    "cycles": 316,
+    "elapsedSeconds": 206.748,
+    "quickChatLayouts": 8,
+    "webEngine": {
+      "blockedNetworkProbes": 1,
+      "expectedFailures": 23,
+      "imageRecovery": 6,
+      "scenes": 50,
+      "success": 32
+    },
+    "ocr": {
+      "expected": "Hello gamer",
+      "rapidocr": "Hello gamer",
+      "windows": "Hello gamer"
+    },
+    "sourceChecksPassed": 57
+  },
+  "previews": [
+    {
+      "name": "browser-compact.png",
+      "width": 1080,
+      "height": 720,
+      "identicalPercent": 99.85,
+      "meanChannelError": 0.0106
+    },
+    {
+      "name": "browser-desktop.png",
+      "width": 1672,
+      "height": 900,
+      "identicalPercent": 99.92,
+      "meanChannelError": 0.0055
+    },
+    {
+      "name": "quick-chat-busy.png",
+      "width": 1080,
+      "height": 720,
+      "identicalPercent": 99.86,
+      "meanChannelError": 0.025
+    },
+    {
+      "name": "quick-chat-compact.png",
+      "width": 1080,
+      "height": 720,
+      "identicalPercent": 99.86,
+      "meanChannelError": 0.0259
+    },
+    {
+      "name": "quick-chat-desktop.png",
+      "width": 1672,
+      "height": 900,
+      "identicalPercent": 99.78,
+      "meanChannelError": 0.1337
+    },
+    {
+      "name": "quick-chat-error.png",
+      "width": 800,
+      "height": 450,
+      "identicalPercent": 99.69,
+      "meanChannelError": 0.0558
+    },
+    {
+      "name": "quick-chat-narrow.png",
+      "width": 600,
+      "height": 600,
+      "identicalPercent": 99.69,
+      "meanChannelError": 0.0563
+    },
+    {
+      "name": "quick-chat-panel.png",
+      "width": 860,
+      "height": 423,
+      "identicalPercent": 99.69,
+      "meanChannelError": 0.0554
+    },
+    {
+      "name": "quick-chat-short-error.png",
+      "width": 640,
+      "height": 360,
+      "identicalPercent": 99.51,
+      "meanChannelError": 0.0878
+    },
+    {
+      "name": "quick-chat-short.png",
+      "width": 640,
+      "height": 360,
+      "identicalPercent": 99.51,
+      "meanChannelError": 0.0878
+    },
+    {
+      "name": "quick-chat-small.png",
+      "width": 800,
+      "height": 450,
+      "identicalPercent": 99.69,
+      "meanChannelError": 0.0558
+    },
+    {
+      "name": "settings-compact.png",
+      "width": 1080,
+      "height": 720,
+      "identicalPercent": 99.01,
+      "meanChannelError": 0.0595
+    },
+    {
+      "name": "settings-desktop.png",
+      "width": 1672,
+      "height": 900,
+      "identicalPercent": 99.29,
+      "meanChannelError": 0.0492
+    }
+  ],
+  "standalone": {
+    "sha256": "E0CCFEB5A6312F82A7C2C8936BAE3B9F0A9DDFDDC0AA583384091DC00BB69506",
+    "emptyBootstrapId": true,
+    "singleFile": true,
+    "bundledLibraries": [
+      "gptqt.dll",
+      "onnxruntime.dll",
+      "qoffscreen.dll",
+      "Qt6Core.dll",
+      "Qt6Gui.dll",
+      "Qt6WebEngineCore.dll",
+      "Qt6WebEngineWidgets.dll",
+      "Qt6Widgets.dll"
+    ],
+    "privateRuntime": true,
+    "renderer": true,
+    "pythonLoaded": false,
+    "standalonePassed": true,
+    "ocr": true,
+    "runtimeRemoved": true
+  },
+  "ocrBenchmarks": [
+    {
+      "fixture": "tests/fixtures/ocr.json",
+      "images": 19,
+      "characters": 628,
+      "pythonExact": 15,
+      "rustExact": 19,
+      "pythonErrors": 5.0,
+      "rustErrors": 0,
+      "regressions": [],
+      "results": [
+        {
+          "name": "hu_diagnostic",
+          "expectedCharacters": 22,
+          "pythonErrors": 1,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_round",
+          "expectedCharacters": 39,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_quest",
+          "expectedCharacters": 47,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_meeting",
+          "expectedCharacters": 37,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "en_hello",
+          "expectedCharacters": 11,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "en_round",
+          "expectedCharacters": 31,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "en_shield",
+          "expectedCharacters": 34,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "en_healer",
+          "expectedCharacters": 35,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_ammo",
+          "expectedCharacters": 37,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "commands",
+          "expectedCharacters": 31,
+          "pythonErrors": 1,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_party",
+          "expectedCharacters": 43,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "en_gamer",
+          "expectedCharacters": 37,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "hu_accents",
+          "expectedCharacters": 42,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_names",
+          "expectedCharacters": 30,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_flag",
+          "expectedCharacters": 28,
+          "pythonErrors": 1,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_reload",
+          "expectedCharacters": 37,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_checkpoint",
+          "expectedCharacters": 35,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_score",
+          "expectedCharacters": 22,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "holdout_commands",
+          "expectedCharacters": 30,
+          "pythonErrors": 2,
+          "rustErrors": 0
+        }
+      ]
+    },
+    {
+      "fixture": "tests/fixtures/ocr-additional.json",
+      "images": 15,
+      "characters": 438,
+      "pythonExact": 12,
+      "rustExact": 12,
+      "pythonErrors": 9.0,
+      "rustErrors": 8,
+      "regressions": [],
+      "results": [
+        {
+          "name": "wait",
+          "expectedCharacters": 25,
+          "pythonErrors": 2,
+          "rustErrors": 1
+        },
+        {
+          "name": "shield",
+          "expectedCharacters": 31,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "guild",
+          "expectedCharacters": 32,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "info",
+          "expectedCharacters": 28,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "chest",
+          "expectedCharacters": 32,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "vowels",
+          "expectedCharacters": 28,
+          "pythonErrors": 1,
+          "rustErrors": 1
+        },
+        {
+          "name": "market",
+          "expectedCharacters": 31,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "coords",
+          "expectedCharacters": 33,
+          "pythonErrors": 6,
+          "rustErrors": 6
+        },
+        {
+          "name": "healing",
+          "expectedCharacters": 28,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "food",
+          "expectedCharacters": 39,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "spawn",
+          "expectedCharacters": 27,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "timer",
+          "expectedCharacters": 18,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "pvp",
+          "expectedCharacters": 37,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "command",
+          "expectedCharacters": 27,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        },
+        {
+          "name": "party",
+          "expectedCharacters": 22,
+          "pythonErrors": 0,
+          "rustErrors": 0
+        }
+      ]
+    }
+  ],
+  "staging": {
+    "automationReady": true,
+    "composer": true,
+    "deliveryStarted": false,
+    "documentComplete": true,
+    "durationSeconds": 0.929771,
+    "finishedAt": "2026-12-21T18:34:23+00:00",
+    "frozen": true,
+    "passed": true,
+    "platform": "offscreen",
+    "private": true,
+    "qt": "6.11.2",
+    "stagingControlsLocked": true,
+    "startedAt": "2026-12-21T18:34:22+00:00",
+    "trustedOrigin": true,
+    "version": "6.2"
+  },
+  "isolatedDesktop": {
+    "profileMigration": true,
+    "startupMinimizeRestoreExit": true,
+    "secondProcessActivation": true,
+    "restartAfterGpuChange": true,
+    "loadWithGpuOnAndOff": true,
+    "packagedTemporaryRuntimeReplaced": true,
+    "nativeNvapiReadOnly": true
+  },
+  "limits": {
+    "sentLiveMessage": false,
+    "signedInSession": false,
+    "physicalMicrophone": false,
+    "systemClipboard": false,
+    "interactiveSnipping": false,
+    "typingInActiveGame": false,
+    "nvidiaProfileWrite": false,
+    "prolongedGameLoad": false
+  },
+  "validation": {
+    "cargoFmt": true,
+    "clippy": true,
+    "nodeCheck": true,
+    "gitDiffCheck": true
+  },
+  "assets": [
+    {
+      "name": "GPTTranslator-v6.2.exe",
+      "bytes": 148077056,
+      "sha256": "e0ccfeb5a6312f82a7c2c8936bae3b9f0a9ddfddc0aa583384091dc00bb69506"
+    },
+    {
+      "name": "LICENSE.txt",
+      "bytes": 1002,
+      "sha256": "a34654059c985acdcef57baa3f93dd7a22ae3a9435d1597131f1158723069fc1"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 169,
+      "sha256": "53be7135f4befe86bbe5c3ba938e61925512ee44c159d0e3d5e12175c62c7f2a"
+    }
+  ]
+}

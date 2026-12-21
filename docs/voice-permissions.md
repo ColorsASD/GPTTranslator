@@ -30,20 +30,15 @@ A `recommendedStateChanged` jelzés után a program újraszinkronizálja az éle
 
 ## Offline ellenőrzés
 
-Az engedélykezelő regressziói a jóváhagyást, elutasítást, Escape és ablakbezárás útján történő tiltást, az egyidejű kéréseket, a hibás vagy külső eredeteket, az érvénytelen Qt-objektumokat és az oldalváltás utáni döntést vizsgálják. A naplózás próbája ellenőrzi, hogy a beszélgetési adatok és webcímek ne kerüljenek a naplóba.
-
-A valódi Qt WebEngine-próba külön folyamatban, privát böngészőprofillal és hálózati kérések nélkül fut. A Chromium `--use-fake-device-for-media-stream` kapcsolója szintetikus hangforrást ad; a valódi mikrofon nem vesz részt a tesztben. A próba nem használ `--use-fake-ui-for-media-stream` kapcsolót, ezért a program tényleges magyar engedélykérőjén keresztül halad.
-
-A próba ellenőrzi a natív médiakérés engedélyezését és elutasítását, a külső eredet kérésének megtagadását, valamint azt, hogy rejtett hangrögzítés mellett a lap fut, majd a hangforrás leállítása után ismét felfüggesztődik. Az életciklus külön regressziói a háttérbeli újrarajzolás és saját frissítőtimer leállását is ellenőrzik.
-
-A teszt szintetikus hangfolyamot használ, nem rögzít valódi mikrofonhangot és nem küld adatot az élő ChatGPT-nek. A bejelentkezett ChatGPT hangbeszélgetésének teljes szolgáltatási folyamatát és a tényleges fejhallgató hangkimenetét külön kézi használat igazolhatja.
-
 ```powershell
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -p test_browser_permissions.py -v
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -p test_browser_voice_media.py -v
-.\.venv313\Scripts\python.exe -m unittest discover -s tests -p test_browser_lifecycle.py -v
+.\tools\test.ps1 -Full
 ```
 
+A Qt WebEngine-próba minden esethez új, ideiglenes böngészőprofilt használ. A Chromium `--use-fake-device-for-media-stream` kapcsolója szintetikus hangforrást ad. A `--use-fake-ui-for-media-stream` kapcsoló nincs bekapcsolva, ezért a próba a program magyar engedélykérőjén halad keresztül.
+
+A vizsgálat az engedélyezést, a tiltást, az Escape és az Enter billentyűt, az ablak bezárását, a kamerakérést, az együttes kamera- és mikrofonkérést, a külső eredetet és az oldalváltást ellenőrzi. Az engedélyezett hangfolyam az ablak elrejtésekor aktív marad. A próba ellenőrzi a háttérbeli újrarajzolás leállítását és a hang leállítása után a lap felfüggesztését is.
+
+A teszt nem rögzít valódi mikrofonhangot, és nem küld adatot az élő ChatGPT-nek. A bejelentkezett hangbeszélgetés és a tényleges fejhallgató hangkimenete külön, a használni kívánt eszközökkel ellenőrizhető.
 
 ## Korábbi ellenőrzések
 

@@ -1,0 +1,138 @@
+{
+  "baseline": "11cadcddcb0d8e07bf3c5a41034aad9003b1d3fe",
+  "samples": [
+    {
+      "name": "hu_diagnostic",
+      "expected": "Árvíztűrő tükörfúrógép",
+      "actual": "Árvíztúrő tükörfúrógép",
+      "character_errors": 1,
+      "expected_characters": 22
+    },
+    {
+      "name": "hu_round",
+      "expected": "Kérlek, gyere vissza a következő körre!",
+      "actual": "Kérlek, gyere vissza a következő körre!",
+      "character_errors": 0,
+      "expected_characters": 39
+    },
+    {
+      "name": "hu_quest",
+      "expected": "Ősszel új küldetések és erős ellenfelek várnak.",
+      "actual": "Ősszel új küldetések és erős ellenfelek várnak.",
+      "character_errors": 0,
+      "expected_characters": 47
+    },
+    {
+      "name": "hu_meeting",
+      "expected": "Tíz perc múlva találkozunk a főtéren.",
+      "actual": "Tíz perc múlva találkozunk a főtéren.",
+      "character_errors": 0,
+      "expected_characters": 37
+    },
+    {
+      "name": "en_hello",
+      "expected": "Hello gamer",
+      "actual": "Hello gamer",
+      "character_errors": 0,
+      "expected_characters": 11
+    },
+    {
+      "name": "en_round",
+      "expected": "Please wait for the next round.",
+      "actual": "Please wait for the next round.",
+      "character_errors": 0,
+      "expected_characters": 31
+    },
+    {
+      "name": "en_shield",
+      "expected": "Keep your shield up and follow me!",
+      "actual": "Keep your shield up and follow me!",
+      "character_errors": 0,
+      "expected_characters": 34
+    },
+    {
+      "name": "en_healer",
+      "expected": "Don't push alone, we need a healer.",
+      "actual": "Don't push alone, we need a healer.",
+      "character_errors": 0,
+      "expected_characters": 35
+    },
+    {
+      "name": "hu_ammo",
+      "expected": "Küldj egy TP-t, elfogyott a lőszerem!",
+      "actual": "Küldj egy TP-t, elfogyott a lőszerem!",
+      "character_errors": 0,
+      "expected_characters": 37
+    },
+    {
+      "name": "commands",
+      "expected": "/spawn /home base /tp Player_42",
+      "actual": "/spawn / home base /tp Player_42",
+      "character_errors": 1,
+      "expected_characters": 31
+    },
+    {
+      "name": "hu_party",
+      "expected": "[Party] Árpi: jövök, várjatok még 2 percet!",
+      "actual": "[Party] Árpi: jövök, várjatok még 2 percet!",
+      "character_errors": 0,
+      "expected_characters": 43
+    },
+    {
+      "name": "en_gamer",
+      "expected": "gg wp! Heal me at 20 HP, then rush B.",
+      "actual": "gg wp! Heal me at 20 HP, then rush B.",
+      "character_errors": 0,
+      "expected_characters": 37
+    },
+    {
+      "name": "hu_accents",
+      "expected": "Ági írja: hűvös idő, sűrű köd, őrült szél.",
+      "actual": "Ági írja: hűvös idő, sűrű köd, őrült szél.",
+      "character_errors": 0,
+      "expected_characters": 42
+    },
+    {
+      "name": "holdout_names",
+      "expected": "Dóri és Bence később érkeznek.",
+      "actual": "Dóri és Bence később érkeznek.",
+      "character_errors": 0,
+      "expected_characters": 30
+    },
+    {
+      "name": "holdout_flag",
+      "expected": "Ő már a piros zászlónál vár.",
+      "actual": "Ó már a piros zászlónál vár.",
+      "character_errors": 1,
+      "expected_characters": 28
+    },
+    {
+      "name": "holdout_reload",
+      "expected": "Indulás előtt töltsd újra a fegyvert!",
+      "actual": "Indulás előtt töltsd újra a fegyvert!",
+      "character_errors": 0,
+      "expected_characters": 37
+    },
+    {
+      "name": "holdout_checkpoint",
+      "expected": "Meet at checkpoint C in 15 seconds.",
+      "actual": "Meet at checkpoint C in 15 seconds.",
+      "character_errors": 0,
+      "expected_characters": 35
+    },
+    {
+      "name": "holdout_score",
+      "expected": "We won 3-2, good game!",
+      "actual": "We won 3-2, good game!",
+      "character_errors": 0,
+      "expected_characters": 22
+    },
+    {
+      "name": "holdout_commands",
+      "expected": "/warp shop /msg Player_7 hello",
+      "actual": "/warp shop /msg Player _ 7 hello",
+      "character_errors": 2,
+      "expected_characters": 30
+    }
+  ]
+}

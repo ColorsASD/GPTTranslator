@@ -1,0 +1,130 @@
+[
+  {
+    "size": [
+      1672,
+      900
+    ],
+    "state": "empty",
+    "panel": [
+      406,
+      239,
+      860,
+      423
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      1080,
+      720
+    ],
+    "state": "text",
+    "panel": [
+      110,
+      149,
+      860,
+      423
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      800,
+      450
+    ],
+    "state": "text",
+    "panel": [
+      12,
+      48,
+      776,
+      355
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      600,
+      600
+    ],
+    "state": "text",
+    "panel": [
+      16,
+      84,
+      568,
+      432
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      1080,
+      720
+    ],
+    "state": "busy",
+    "panel": [
+      110,
+      117,
+      860,
+      486
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      800,
+      450
+    ],
+    "state": "error",
+    "panel": [
+      12,
+      20,
+      776,
+      410
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      640,
+      360
+    ],
+    "state": "text",
+    "panel": [
+      12,
+      12,
+      616,
+      336
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  },
+  {
+    "size": [
+      640,
+      360
+    ],
+    "state": "error",
+    "panel": [
+      12,
+      12,
+      616,
+      336
+    ],
+    "controls_inside": true,
+    "rows_without_overlap": true,
+    "submit_button_full_height": true
+  }
+]
